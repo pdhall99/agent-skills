@@ -109,6 +109,7 @@ Where a check or script exists, specify when to run it rather than restating its
 
 - Identify representative tasks and success criteria before writing extensive instructions.
 - For skills, test both intended and unintended activation.
+  Follow the [description optimisation](https://agentskills.io/skill-creation/optimizing-descriptions) and [output evaluation](https://agentskills.io/skill-creation/evaluating-skills) guides for organising test cases.
 - Compare behaviour, outcomes and cost against a baseline without the instructions, across the intended models and harnesses.
   Repeat evaluations where variability could affect conclusions.
 - Refine instructions based on observed failures and remove those that provide no meaningful benefit.

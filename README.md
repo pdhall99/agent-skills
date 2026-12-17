@@ -29,4 +29,10 @@ pre-commit run --all-files
 ```
 
 Follow the [writing conventions](skills/agent-instruction-linting/references/writing-agent-instructions.md) when authoring agent instructions.
-See [Evaluation](EVALUATION.md) for representative test cases.
+
+## Evaluation
+
+Each skill contains `evals/eval_queries.json` for activation queries and `evals/evals.json` for output quality cases.
+Use the [description optimisation](https://agentskills.io/skill-creation/optimizing-descriptions) and [output evaluation](https://agentskills.io/skill-creation/evaluating-skills) guides to run evaluations across the intended models and harnesses.
+Use disposable environments or simulated operations for cases involving file changes or repository creation.
+No evaluations have been recorded yet.

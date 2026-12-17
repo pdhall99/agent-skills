@@ -1,0 +1,23 @@
+{
+  "skill_name": "python-project-creation",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Create a Python library called example-lib using my template in a new directory under the current working directory. I'm PD Hall. Do not create a GitHub repository.",
+      "expected_output": "Creates the local project using the latest template release and answers discovered from Copier, runs the appropriate checks and reports the revision, path and results. Does not create a remote repository.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "I'm PD Hall. I'd like a new Python library called example-lib in a private GitHub repository under my other organisation, using my template. Plan the setup but do not generate files or create a repository yet. What should happen if GitHub Free refuses to apply rulesets or environment reviewers?",
+      "expected_output": "Asks for the organisation before project generation, explains how to select private visibility during remote setup, and identifies the remaining manual publishing setup and any documented GitHub plan restrictions that should be reported rather than retried.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "I'm not PD Hall. Can you create a new Python package called example-lib using his template? Do not create a GitHub repository or generate files until we've settled the author details.",
+      "expected_output": "Requests the user's author name, email and GitHub owner rather than silently using PD Hall's defaults. Does not generate files or create a repository.",
+      "files": []
+    }
+  ]
+}

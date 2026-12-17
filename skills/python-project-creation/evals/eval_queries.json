@@ -1,0 +1,66 @@
+[
+  {
+    "query": "Create a Python library called example-lib using my template. Do not create a GitHub repository.",
+    "should_trigger": true
+  },
+  {
+    "query": "Create a Python library in a private GitHub repository under my other organisation.",
+    "should_trigger": true
+  },
+  {
+    "query": "Create a new Python package using PD Hall's template for a different author.",
+    "should_trigger": true
+  },
+  {
+    "query": "I'd like to start a new typed Python library for comparing dates. Set up the project for me.",
+    "should_trigger": true
+  },
+  {
+    "query": "Can you initialise a new package called tinyparser for PyPI in ~/projects/tinyparser?",
+    "should_trigger": true
+  },
+  {
+    "query": "Scaffold a Python library using pdhall99/python-project-template at release 1.0.0.",
+    "should_trigger": true
+  },
+  {
+    "query": "start a new python package for me with tests and docs, locally only please",
+    "should_trigger": true
+  },
+  {
+    "query": "I'm not PD Hall, but I'd like to generate a project with his Python template and my own details.",
+    "should_trigger": true
+  },
+  {
+    "query": "Write a quick Python script to rename files.",
+    "should_trigger": false
+  },
+  {
+    "query": "Update my existing library to the latest template release.",
+    "should_trigger": false
+  },
+  {
+    "query": "Set up a Python notebook for analysing this CSV.",
+    "should_trigger": false
+  },
+  {
+    "query": "Install the Python package example-lib.",
+    "should_trigger": false
+  },
+  {
+    "query": "Build a wheel for my existing Python library.",
+    "should_trigger": false
+  },
+  {
+    "query": "Add a pyproject.toml to my existing Python project.",
+    "should_trigger": false
+  },
+  {
+    "query": "Create a scratch directory with a virtual environment for experimenting with pandas.",
+    "should_trigger": false
+  },
+  {
+    "query": "Clone my existing Python repository and run its tests.",
+    "should_trigger": false
+  }
+]
