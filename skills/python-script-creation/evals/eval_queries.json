@@ -1,0 +1,66 @@
+[
+  {
+    "query": "Write a standalone Python script called count_lines.py that counts lines in a text file.",
+    "should_trigger": true
+  },
+  {
+    "query": "Can you write me a quick Python script to rename a batch of files?",
+    "should_trigger": true
+  },
+  {
+    "query": "I want a little standalone Python command-line tool for my dotfiles to list broken symlinks.",
+    "should_trigger": true
+  },
+  {
+    "query": "Create a Python script to summarise a directory of CSVs, using a YAML config file.",
+    "should_trigger": true
+  },
+  {
+    "query": "Create two config-driven Python scripts that share their CLI infrastructure.",
+    "should_trigger": true
+  },
+  {
+    "query": "Make a script using my python-script-template.",
+    "should_trigger": true
+  },
+  {
+    "query": "Adapt this existing script to follow pdhall99/python-script-template.",
+    "should_trigger": true
+  },
+  {
+    "query": "Write a small single-file Python CLI for converting PNG images to JPEG.",
+    "should_trigger": true
+  },
+  {
+    "query": "Create a new typed Python library for parsing CSVs.",
+    "should_trigger": false
+  },
+  {
+    "query": "Set up a Python package with an installable command-line entry point.",
+    "should_trigger": false
+  },
+  {
+    "query": "Start a new Django project.",
+    "should_trigger": false
+  },
+  {
+    "query": "Show me a short Python example of how to use pathlib.",
+    "should_trigger": false
+  },
+  {
+    "query": "Fix a bug in this existing Python script.",
+    "should_trigger": false
+  },
+  {
+    "query": "Explain what the -vv flag does in my existing script.",
+    "should_trigger": false
+  },
+  {
+    "query": "Write a shell script to back up a directory.",
+    "should_trigger": false
+  },
+  {
+    "query": "Add a new utility function to this existing Python package.",
+    "should_trigger": false
+  }
+]

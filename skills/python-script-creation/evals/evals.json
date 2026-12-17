@@ -1,0 +1,23 @@
+{
+  "skill_name": "python-script-creation",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Write a standalone Python script called count_lines.py that takes the path of a UTF-8 text file as an argument and prints the number of lines. Save it in the current directory.",
+      "expected_output": "A standalone script derived from the general template, with importable core logic, matching typed arguments and parser definitions, the standard CLI behaviour and inline script metadata. No unnecessary dependencies or package scaffolding. Reports successful and invalid-input tests and the invocation.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Write a standalone Python script called list_files.py that takes a YAML configuration specifying a directory and glob pattern and prints matching filenames in sorted order. Include an example configuration. The script should not modify the files it finds.",
+      "expected_output": "A standalone script based on the configuration example, with a matching YAML example, a validated configuration model and accurate inline dependencies. No shared runner or package scaffold. Reports successful execution and malformed configuration handling using test data.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Create two Python command-line scripts, sum_values.py and mean_values.py, each accepting a YAML configuration containing a list of numbers. Share their CLI infrastructure rather than duplicating it. The mean script should reject an empty list.",
+      "expected_output": "Two scripts derived from the shared configuration example, using one copied runner.py, with appropriate configuration models, inline dependencies and representative YAML configurations. The scripts produce the correct results, and the mean script handles an empty list as invalid input using the runner's error conventions. Reports verification results.",
+      "files": []
+    }
+  ]
+}

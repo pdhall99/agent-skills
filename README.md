@@ -7,6 +7,7 @@ Some skills assume his repositories or writing conventions; adapt them before re
 
 - [Agent instruction linting](skills/agent-instruction-linting/SKILL.md)
 - [Python project creation](skills/python-project-creation/SKILL.md)
+- [Python script creation](skills/python-script-creation/SKILL.md)
 
 ## Usage
 
