@@ -1,7 +1,7 @@
 ---
 name: agent-instruction-linting
 description: >-
-  Criteria and procedures for validating, formatting and reviewing agent instructions.
+  Criteria and instructions for validating, formatting and reviewing agent instructions.
   Use this skill when checking, formatting or improving AGENTS.md, SKILL.md or other agent instruction files.
 ---
 
@@ -19,7 +19,7 @@ Apply the conventions in [Writing agent instructions](references/writing-agent-i
 - Do not run checks that modify files unless those modifications are authorised.
   Use a temporary copy if necessary.
 
-## Procedure
+## Instructions
 
 1. Identify the instruction format, scope and applicable specification.
 2. Run applicable configured automated checks within the requested scope.
