@@ -1,8 +1,9 @@
 ---
 name: python-project-creation
 description: >-
-  Instructions for creating typed Python libraries using the user's python-project-template repository.
-  Use this skill when creating a new Python library or package for the user, or when asked to create a project using this template.
+  Instructions for creating typed Python libraries using PD Hall's python-project-template repository.
+  Use this skill when creating a new Python library or reusable package, or when explicitly asked to create a project using this template.
+  Do not use it for standalone scripts, command-line tools, applications or services unless the template is requested.
 ---
 
 # Python project creation
@@ -15,12 +16,15 @@ description: >-
    Read `copier.yml` at that revision for the questions, descriptions, defaults, choices, conditions and validators.
 3. Determine the destination and answers from the user's requirements.
    Prefer the template defaults and leave computed answers to Copier.
+   Use the template's author name, email and GitHub owner defaults unless the user or context indicates that different details are needed.
+   If the user or context indicates that the project is for someone other than PD Hall, confirm any missing author name, email and GitHub owner before generation.
+   State the selected author and owner details before generation; do not require confirmation solely because the user's identity is unknown.
    Resolve the GitHub owner before generation because it determines the generated files and repository destination.
    Ask the user to resolve consequential ambiguities, including whether to use the library template for other kinds of project, and to provide missing required answers.
 4. Ensure the destination is an absolute path to a new or empty directory.
    Run Copier non-interactively from the template clone, using its pinned Copier version:
 
-   ```sh
+   ```shell
    hatch run copier copy --vcs-ref <ref> --defaults -d key=value ... gh:pdhall99/python-project-template <destination>
    ```
 

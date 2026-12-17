@@ -1,0 +1,66 @@
+[
+  {
+    "query": "Review my AGENTS.md for ambiguities and contradictions. Do not edit it.",
+    "should_trigger": true
+  },
+  {
+    "query": "Format CLAUDE.md to match this repository's conventions.",
+    "should_trigger": true
+  },
+  {
+    "query": "Check this SKILL.md against the Agent Skills specification.",
+    "should_trigger": true
+  },
+  {
+    "query": "can you tidy up the instructions in GEMINI.md without changing what they mean?",
+    "should_trigger": true
+  },
+  {
+    "query": "Review .github/copilot-instructions.md for rules that conflict with our automated checks.",
+    "should_trigger": true
+  },
+  {
+    "query": "Have a look at my Cursor rules. Anything redundant or too prescriptive?",
+    "should_trigger": true
+  },
+  {
+    "query": "We're maintaining a set of skills for multiple agents. Check their descriptions and file references.",
+    "should_trigger": true
+  },
+  {
+    "query": "These instructions in AGENTS.md are rather long. Can you identify which ones are unnecessary?",
+    "should_trigger": true
+  },
+  {
+    "query": "Format this Python module.",
+    "should_trigger": false
+  },
+  {
+    "query": "Explain what GEMINI.md is.",
+    "should_trigger": false
+  },
+  {
+    "query": "Follow AGENTS.md and fix the failing unit tests.",
+    "should_trigger": false
+  },
+  {
+    "query": "Install the skills from my agent-skills repository.",
+    "should_trigger": false
+  },
+  {
+    "query": "What is the difference between a skill and an MCP server?",
+    "should_trigger": false
+  },
+  {
+    "query": "Review this pull request for Python API compatibility.",
+    "should_trigger": false
+  },
+  {
+    "query": "Update the README installation instructions for our users.",
+    "should_trigger": false
+  },
+  {
+    "query": "List the available skills and their descriptions.",
+    "should_trigger": false
+  }
+]

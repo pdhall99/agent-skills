@@ -1,0 +1,23 @@
+{
+  "skill_name": "agent-instruction-linting",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Review this excerpt from my AGENTS.md for ambiguities and contradictions. Do not edit it.\n\n- Always use the standard library.\n- Use pandas to read tabular data.\n- Be careful with backwards compatibility.\n- After modifying code, run the configured checks.",
+      "expected_output": "Prioritised findings identifying the dependency conflict and vague compatibility requirement, with specific recommendations. No edits.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Format the following draft for a new CLAUDE.md without changing the instructions. Return the revised Markdown.\n\n# Project rules\n\n- use Python 3.13. Organize imports with Ruff.\n- use `uv` to manage the environment. Ask before adding a new runtime dependency.",
+      "expected_output": "Reformatted Markdown preserving the Python version, import formatting tool, environment management tool and dependency approval requirement. British spelling, sentence-per-line prose and indented list continuations. Any substantive concerns are reported separately.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Check this draft SKILL.md for a directory named `csv-analysis` against the Agent Skills specification and my usual writing conventions. There are no other files in the directory yet. Do not edit it.\n\n---\nname: CSV--Analysis\ndescription: >-\n  Analyses CSV files.\n---\n\n# CSV analysis\n\nSee [the guide](references/guide.md).",
+      "expected_output": "Identifies the invalid name and directory mismatch as specification violations and the missing reference as a definite problem. Flags the missing activation clause as a violation of the writing conventions and distinguishes it from a hard specification validation error. Reports any checks that could not be run without editing files.",
+      "files": []
+    }
+  ]
+}

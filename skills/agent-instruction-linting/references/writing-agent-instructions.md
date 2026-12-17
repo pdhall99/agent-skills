@@ -52,6 +52,7 @@
 
 Start with a level-one heading, preceded by YAML frontmatter for skills.
 Use additional headings only where they improve navigation or comprehension.
+Prefer the suggested headings where they fit, but use subject-specific headings where they are more informative.
 A simple instruction file may need only a title and a list of steps; an informational skill may contain only declarative content.
 
 Use the following sections where applicable, omitting any that are unnecessary.
@@ -108,6 +109,7 @@ Where a check or script exists, specify when to run it rather than restating its
 
 - Identify representative tasks and success criteria before writing extensive instructions.
 - For skills, test both intended and unintended activation.
+  Follow the [description optimisation](https://agentskills.io/skill-creation/optimizing-descriptions) and [output evaluation](https://agentskills.io/skill-creation/evaluating-skills) guides for organising test cases.
 - Compare behaviour, outcomes and cost against a baseline without the instructions, across the intended models and harnesses.
   Repeat evaluations where variability could affect conclusions.
 - Refine instructions based on observed failures and remove those that provide no meaningful benefit.

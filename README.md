@@ -1,6 +1,7 @@
 # Agent skills
 
-A collection of reusable, model-agnostic agent skills.
+A personal collection of reusable, model-agnostic agent skills for PD Hall.
+Some skills assume his repositories or writing conventions; adapt them before reusing them elsewhere.
 
 ## Skills
 
@@ -16,15 +17,23 @@ Install or make the directory available to your agent using the mechanism suppor
 
 Install and configure pre-commit:
 
-```sh
+```shell
 uv tool install pre-commit
 pre-commit install
 ```
 
 Run all configured checks with:
 
-```sh
+```shell
 pre-commit run --all-files
 ```
 
 Follow the [writing conventions](skills/agent-instruction-linting/references/writing-agent-instructions.md) when authoring agent instructions.
+
+## Evaluation
+
+Each skill contains `evals/eval_queries.json` for activation queries and `evals/evals.json` for output quality cases.
+Follow the [evaluation guidance](skills/agent-instruction-linting/references/writing-agent-instructions.md#evaluation).
+Use disposable environments or simulated operations for cases involving file changes or repository creation.
+Keep generated run artefacts in a `<skill>-workspace/` directory alongside a working copy of the skill outside this repository.
+Summarise evaluation results in the relevant pull request.

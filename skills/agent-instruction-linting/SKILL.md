@@ -2,7 +2,7 @@
 name: agent-instruction-linting
 description: >-
   Criteria and instructions for validating, formatting and reviewing agent instructions.
-  Use this skill when checking, formatting or improving AGENTS.md, SKILL.md or other agent instruction files.
+  Use this skill when checking, formatting or improving AGENTS.md, SKILL.md, CLAUDE.md, GEMINI.md, .github/copilot-instructions.md, Cursor rules or other agent instruction files.
 ---
 
 # Agent instruction linting
