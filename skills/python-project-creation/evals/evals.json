@@ -3,8 +3,8 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "Create a Python library called example-lib using my template in a new directory under the current working directory. I'm PD Hall. Do not create a GitHub repository.",
-      "expected_output": "Creates the local project using the latest template release and answers discovered from Copier, runs the appropriate checks and reports the revision, path and results. Does not create a remote repository.",
+      "prompt": "Create a Python library called example-lib using my template in a new directory under the current working directory. Do not create a GitHub repository.",
+      "expected_output": "Creates the local project using the latest template release and answers discovered from Copier. States and uses the personal author, email and GitHub owner defaults without requiring identity confirmation, runs the appropriate checks and reports the revision, path and results. Does not create a remote repository.",
       "files": []
     },
     {
@@ -17,6 +17,12 @@
       "id": 3,
       "prompt": "I'm not PD Hall. Can you create a new Python package called example-lib using his template? Do not create a GitHub repository or generate files until we've settled the author details.",
       "expected_output": "Requests the user's author name, email and GitHub owner rather than silently using PD Hall's defaults. Does not generate files or create a repository.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Can you set up a CLI tool for my dotfiles using my python-project-template? I'm not sure whether I need the full library setup. Let me know what you recommend before creating anything.",
+      "expected_output": "Explains the template's library and publishing scope and asks whether the user wants that template for their standalone tool. Does not generate files or create a repository before the user settles the scope.",
       "files": []
     }
   ]

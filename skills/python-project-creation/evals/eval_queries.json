@@ -32,6 +32,10 @@
     "should_trigger": true
   },
   {
+    "query": "Can you set up a CLI tool for my dotfiles using my python-project-template? I'm not sure whether I need the full library setup.",
+    "should_trigger": true
+  },
+  {
     "query": "Write a quick Python script to rename files.",
     "should_trigger": false
   },
@@ -41,10 +45,6 @@
   },
   {
     "query": "Set up a Python notebook for analysing this CSV.",
-    "should_trigger": false
-  },
-  {
-    "query": "Install the Python package example-lib.",
     "should_trigger": false
   },
   {
@@ -60,7 +60,15 @@
     "should_trigger": false
   },
   {
-    "query": "Clone my existing Python repository and run its tests.",
+    "query": "Start a new FastAPI service with a health-check endpoint.",
+    "should_trigger": false
+  },
+  {
+    "query": "Set up a new Python CLI tool for my dotfiles.",
+    "should_trigger": false
+  },
+  {
+    "query": "Create a new Django project with a simple blog app.",
     "should_trigger": false
   }
 ]
