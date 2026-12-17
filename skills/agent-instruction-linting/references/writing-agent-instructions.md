@@ -52,6 +52,7 @@
 
 Start with a level-one heading, preceded by YAML frontmatter for skills.
 Use additional headings only where they improve navigation or comprehension.
+Prefer the suggested headings where they fit, but use subject-specific headings where they are more informative.
 A simple instruction file may need only a title and a list of steps; an informational skill may contain only declarative content.
 
 Use the following sections where applicable, omitting any that are unnecessary.
