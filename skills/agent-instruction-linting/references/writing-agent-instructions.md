@@ -18,7 +18,7 @@
 - By default, use British English and put each sentence of Markdown prose on its own line, with a blank line between paragraphs.
   Keep headings and table rows on one line, indent list continuations and preserve code, quotations and literal examples.
   Match the spelling and wrapping conventions of existing files when editing them.
-- Use `sh` for portable shell commands, `bash` for Bash-specific syntax and `console` for terminal transcripts.
+- Use `shell` for portable shell commands, `bash` for Bash-specific syntax and `console` for terminal transcripts.
   Omit shell prompts from examples intended to be copied and executed.
 
 ## Principles
