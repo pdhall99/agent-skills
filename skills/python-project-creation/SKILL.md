@@ -1,45 +1,41 @@
 ---
 name: python-project-creation
 description: >-
-  A workflow for creating Python projects from a Cookiecutter template using uv.
-  Use this skill when scaffolding a new Python project, package or library from a template.
+  A workflow for creating Python projects using the user's python-project-template repository.
+  Use this skill when creating or scaffolding a new Python project, package or library for the user.
 ---
 
 # Python project creation
 
-Use Cookiecutter to generate the project from the template rather than reproducing the template manually.
-
-## Inputs
-
-- The template's Git URL or local directory and, optionally, a Git revision.
-  Use the user's preferred Python project template when its location is known; otherwise, ask the user for it.
-- The intended project and destination directory.
+Use [python-project-template](https://github.com/pdhall99/python-project-template), which uses Copier.
+Do not reproduce the template manually.
 
 ## Procedure
 
-1. Obtain the template at the requested revision, or its current default branch if no revision is specified for a remote template.
-   Use a temporary checkout for a remote template.
-   Do not modify an existing local checkout.
-2. Read `cookiecutter.json` and the relevant template documentation, including any human-readable prompts in `__prompts__`.
-   Identify the public parameters, their meanings, defaults, valid choices and dependencies.
-   Leave private variables and derived defaults to Cookiecutter unless the template documents otherwise.
-3. Select values based on the user's requirements.
-   Prefer the effective defaults, including applicable Cookiecutter user configuration, unless there is a reason to override them.
-   Ask the user to resolve consequential ambiguities, including missing project identifiers.
-4. Check that the intended destination is appropriate and will not overwrite an existing project.
-   Only run templates the user trusts.
-   Review any hooks for side effects before running them, and ask the user before performing actions outside the requested scope.
-5. Generate the project non-interactively from the same local template checkout inspected in step 2.
+1. Obtain an up-to-date clone of the template repository without modifying any existing checkout.
+   Read its README for the current creation and setup workflow.
+2. Identify the template revision to use.
+   By default, use the latest released version, following Copier's normal version selection; use an unreleased revision only if requested or no release exists.
+   Read `copier.yml` at that revision for the questions, descriptions, defaults, choices, conditions and validators.
+3. Determine the destination and answers from the user's requirements.
+   Prefer the template defaults where appropriate and leave computed answers to Copier.
+   Ask the user to resolve consequential ambiguities and supply missing required answers.
+   Do not duplicate the template's parameter definitions or invent additional parameters.
+4. Check that the destination is an absolute path and does not contain an existing project.
+   Generate the files non-interactively using the template repository as the Copier source and the revision inspected in step 2.
+   Run from the template clone, using its pinned Copier version:
 
    ```sh
-   uv tool run cookiecutter --no-input --output-dir <parent-directory> <template-directory> key=value ...
+   hatch run copier copy --vcs-ref <ref> --defaults -d key=value ... gh:pdhall99/python-project-template <destination>
    ```
 
-   Replace the placeholders with the actual directory paths and selected parameter overrides, passing each `key=value` as a single argument.
-   Pass only parameter overrides defined by the template, and do not use overwrite or skip-existing options.
-6. Inspect the generated project and run the initial verification checks documented by the template or generated project.
-   Do not bypass failing checks or modify unrelated files.
+   Replace the placeholders with the actual revision, destination and required answers or overrides.
+5. If the user wants a GitHub repository as well, use the template's documented `hatch run new-project` command from the clone with the generated project's absolute path.
+   Confirm any unspecified repository owner and visibility before creating or pushing a repository.
+   Follow the README's instructions for resuming a failed setup rather than recreating the project.
+6. Inspect the generated project and run the appropriate checks documented in its contributor guide.
+   Report failures without bypassing checks.
 
 ## Output
 
-Report the generated project path, template revision if available, selected non-default parameters and the results of verification.
+Report the project path, template revision, selected answers, any GitHub repository created and the results of verification.
