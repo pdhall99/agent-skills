@@ -5,6 +5,7 @@ A collection of reusable, model-agnostic agent skills.
 ## Skills
 
 - [Agent instruction linting](skills/agent-instruction-linting/SKILL.md)
+- [Python project creation](skills/python-project-creation/SKILL.md)
 
 ## Usage
 
