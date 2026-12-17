@@ -1,9 +1,9 @@
 ---
 name: python-project-creation
 description: >-
-  Instructions for creating typed Python libraries using PD Hall's python-project-template repository.
-  Use this skill when creating a new Python library or reusable package, or when explicitly asked to create a project using this template.
-  Do not use it for standalone scripts, command-line tools, applications or services unless the template is requested.
+  Instructions for scaffolding typed Python libraries and packages using PD Hall's python-project-template repository.
+  Use this skill when scaffolding a new Python library or distributable package, including a packaged command-line tool, or when explicitly asked to create a project using this template.
+  Do not use it for standalone scripts, unpackaged command-line tools, additions to existing projects, web applications or services unless the template is requested.
 ---
 
 # Python project creation
