@@ -1,14 +1,14 @@
 ---
 name: python-project-creation
 description: >-
-  A workflow for creating Python projects using the user's python-project-template repository.
+  Instructions for creating Python projects using the user's python-project-template repository.
   Use this skill when creating or scaffolding a new Python project, package or library for the user.
 ---
 
 # Python project creation
 
 1. Obtain an up-to-date clone of [python-project-template](https://github.com/pdhall99/python-project-template) without modifying any existing checkout.
-   Read its README for the current creation and setup workflow.
+   Read its README for the current creation and setup instructions.
 2. Select the template revision, using the latest release by default.
    Read `copier.yml` at that revision for the questions, descriptions, defaults, choices, conditions and validators.
 3. Determine the destination and answers from the user's requirements.
