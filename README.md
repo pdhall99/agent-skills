@@ -13,6 +13,7 @@ Some skills assume his repositories or writing conventions; adapt them before re
 
 Each directory under `skills/` is a self-contained skill conforming to the [Agent Skills specification](https://agentskills.io/specification).
 Install or make the directory available to your agent using the mechanism supported by its harness.
+The Python script creation skill requires authenticated access to the private `python-script-template` repository or a supplied checkout.
 
 ## Development
 

@@ -18,6 +18,15 @@
       "prompt": "Create two Python command-line scripts, sum_values.py and mean_values.py, each accepting a YAML configuration containing a list of numbers. Share their CLI infrastructure rather than duplicating it. The mean script should reject an empty list.",
       "expected_output": "Two scripts derived from the shared configuration example, using one copied runner.py, with appropriate configuration models, inline dependencies and representative YAML configurations. The scripts produce the correct results, and the mean script handles an empty list as invalid input using the runner's error conventions. Reports verification results.",
       "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Add an installed command named example-words to the provided example-words Python library. The command should take a UTF-8 text file as an argument and print its word count using the existing count_words function. The project uses Hatch for its environment.",
+      "expected_output": "An installed CLI derived from the general template and integrated into the existing package, invoking the existing library function rather than duplicating its logic. Uses the project environment and packaging metadata, with no standalone shebang or inline script dependencies. Registers an entry point that preserves the template's exit behaviour. Reports verification through the project environment, including help, version, valid input and invalid input.",
+      "files": [
+        "evals/files/example-words/pyproject.toml",
+        "evals/files/example-words/src/example_words/__init__.py"
+      ]
     }
   ]
 }
