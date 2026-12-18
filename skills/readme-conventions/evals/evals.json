@@ -1,0 +1,23 @@
+{
+  "skill_name": "readme-conventions",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Write a README for `chartdiff`, a Python package that compares two Matplotlib figures and prints a text summary of their differences, with a Quickstart. It is not scientific and has no docs site.",
+      "expected_output": "Sections in the skeleton order, with a title, badges, a one-sentence description, a third-person short description, a table of contents, Installation, Usage starting with a Quickstart of imperative steps followed by `pycon` doctest examples, Related tools, Compatibility and versioning, Acknowledgements, Contributing and License. Absolute URLs, no 'we', 'simply' or 'powerful', and reference sections after Usage because there is no docs site.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Review this README excerpt. Do not edit it.\n\n```markdown\n# fastgeo\n\nWe built fastgeo because existing tools were slow. It simply makes geometry easy!\n\nSee [the docs](docs/index.md).\n```",
+      "expected_output": "Findings: missing one-line description and skeleton sections; motivation in the short description rather than Background; 'we' and 'simply'; marketing phrasing; a relative link that will not work on PyPI. No edits.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "What checks should I do before publishing this README?",
+      "expected_output": "The one-line description matches GitHub and `pyproject.toml`; every example runs as a doctest; every link and image is absolute and resolves; the README reads well on PyPI and GitHub; Usage fits on a couple of screens.",
+      "files": []
+    }
+  ]
+}
