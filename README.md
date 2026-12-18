@@ -9,6 +9,22 @@ Some skills assume his repositories or writing conventions; adapt them before re
 - [Python project creation](skills/python-project-creation/SKILL.md)
 - [Python script creation](skills/python-script-creation/SKILL.md)
 
+### Conventions
+
+- [Python code conventions](skills/python-code-conventions/SKILL.md): API design, typing, structure, dependencies, logging, command-line interfaces, error messages and exceptions.
+- [Python test conventions](skills/python-test-conventions/SKILL.md): test structure, scope, names, parametrisation, fixtures and assertions.
+- [Python docstring conventions](skills/python-docstring-conventions/SKILL.md): Google-style docstrings in Markdown, with the [detailed rules and examples](skills/python-docstring-conventions/references/docstring-style.md).
+- [Python validation conventions](skills/python-validation-conventions/SKILL.md): naming and implementing validation, parsing, coercion and normalisation helpers and domain types, with a [reference implementation](skills/python-validation-conventions/references/example/) and [rationale](skills/python-validation-conventions/references/rationale.md).
+- [Documentation conventions](skills/documentation-conventions/SKILL.md): concept, architecture and task-oriented documentation and examples.
+- [README conventions](skills/readme-conventions/SKILL.md): README structure, content and voice.
+- [Collaboration conventions](skills/collaboration-conventions/SKILL.md): branches, commits, pull requests, issues, reviews and the definition of done.
+
+## General conventions
+
+[General conventions](instructions/AGENTS.md) apply to all work rather than to a particular kind of task, so they are not a skill.
+They cover precedence, writing, Markdown, comments, TODOs and reporting checks.
+Install the file where the agent loads instructions automatically, such as a user-level `AGENTS.md` or `CLAUDE.md`, or copy it into a project's `AGENTS.md`.
+
 ## Usage
 
 Each directory under `skills/` is a self-contained skill conforming to the [Agent Skills specification](https://agentskills.io/specification).
