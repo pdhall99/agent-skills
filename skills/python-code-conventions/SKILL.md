@@ -37,6 +37,7 @@ Use established domain terminology consistently.
 Avoid names based only on incidental implementation details or current usage sites.
 Avoid overloaded terms when a more precise domain term exists.
 Rename internal concepts before a first public release when a clearer name materially improves the model.
+Do not retain compatibility aliases before a first public release unless they provide clear value.
 
 ## Imports and typing
 

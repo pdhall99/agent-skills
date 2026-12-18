@@ -55,6 +55,11 @@ Avoid compatibility forms, obsolete names, or internal construction paths unless
 Keep examples focused on the concept they are intended to demonstrate.
 Do not add unrelated configuration merely to make an example look realistic.
 
+## Public API documentation
+
+Document the supported public API rather than every importable implementation detail.
+Do not maintain manual member inventories that documentation tooling can discover reliably.
+
 ## Documentation changes
 
 Update relevant documentation when a code change alters public semantics, terminology, behaviour, or architecture.
