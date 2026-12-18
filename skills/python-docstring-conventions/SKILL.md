@@ -2,7 +2,7 @@
 name: python-docstring-conventions
 description: >-
   Conventions for Google-style Python docstrings written in Markdown, covering summary lines, sections, classes, attributes, properties, dataclasses, Pydantic models, exceptions and when to document raised exceptions.
-  Use this skill when writing, editing or reviewing Python docstrings or module, class, function, method, property or constant documentation in Python source.
+  Use this skill when writing, changing or reviewing public Python modules, classes, functions, methods, properties or constants, or their docstrings.
   Do not use it for project documentation outside Python source.
 ---
 
@@ -34,21 +34,25 @@ When adding or editing a docstring, apply these rules in order:
 10. Use Markdown code spans and cross-references; never use Sphinx roles.
 11. Let annotations provide types.
 12. Let signatures provide ordinary default values.
-13. Put primary class documentation on the class, not `__init__`.
-14. Omit class-level `Args:` only when constructor inputs are effectively identical to documented public attributes; otherwise make `Args:` exhaustive.
-15. Put all public non-property instance state under `Attributes:`.
-16. When constructor inputs and public state differ meaningfully, include complete `Args:` and complete `Attributes:` even when some entries repeat.
-17. Document public class/module constants at their definitions.
-18. Document methods, classmethods, and staticmethods on the methods themselves.
-19. Document properties on the properties themselves.
-20. Use function section order `Args:` → `Returns:`/`Yields:` → `Raises:`.
-21. Treat normative constraints such as `Must ...`, `Must not ...`, explicit ranges, and explicit allowed-value sets as documented preconditions.
-22. Do not infer preconditions from merely descriptive argument text.
-23. Use `Yields:` for synchronous and asynchronous generators.
-24. Use `Raises:` for supported failures that can occur despite satisfying documented preconditions.
-25. Do not normally document exceptions caused solely by violating an explicit documented precondition.
-26. Document a precondition-violation exception when the exception itself is intentionally part of the public API.
-27. Do not repeat inherited method documentation unless the override changes the contract.
-28. Do not add boilerplate docstrings to conventional dunder methods or private helpers.
-29. Use Pydantic `Field(description=...)` only when schema-level documentation is needed.
-30. Prefer concise semantic documentation over exhaustive or repetitive documentation.
+13. Use Python spellings for Python values: `True`, `False` and `None`.
+14. Put primary class documentation on the class, not `__init__`.
+15. Omit class-level `Args:` only when constructor inputs are effectively identical to documented public attributes; otherwise make `Args:` exhaustive.
+16. Put all public non-property instance state under `Attributes:`.
+17. When constructor inputs and public state differ meaningfully, include complete `Args:` and complete `Attributes:` even when some entries repeat.
+18. Document public class/module constants at their definitions.
+19. Document methods, classmethods, and staticmethods on the methods themselves.
+20. Document properties on the properties themselves.
+21. Use function section order `Args:` → `Returns:`/`Yields:` → `Raises:`.
+22. When an `Args:` section is present, make it exhaustive, listing every caller-supplied parameter in signature order.
+23. In `Args:`, document meaning, constraints, units, accepted special values, non-obvious coercion or normalisation, and significant side effects on mutable inputs.
+24. Do not add a `Returns:` section for a function that only returns `None`.
+25. Treat normative constraints such as `Must ...`, `Must not ...`, explicit ranges, and explicit allowed-value sets as documented preconditions.
+26. Do not infer preconditions from merely descriptive argument text.
+27. Use `Yields:` for synchronous and asynchronous generators.
+28. Use `Raises:` for supported failures that can occur despite satisfying documented preconditions.
+29. Do not normally document exceptions caused solely by violating an explicit documented precondition.
+30. Document a precondition-violation exception when the exception itself is intentionally part of the public API.
+31. Do not repeat inherited method documentation unless the override changes the contract.
+32. Do not add boilerplate docstrings to conventional dunder methods or private helpers.
+33. Use Pydantic `Field(description=...)` only when schema-level documentation is needed.
+34. Prefer concise semantic documentation over exhaustive or repetitive documentation.
