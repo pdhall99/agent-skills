@@ -1,0 +1,23 @@
+{
+  "skill_name": "documentation-conventions",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Write a short concepts section for a library in which a 'page' can mean either a source document page or an output sheet page. The library calls the first a source page and the second a sheet.",
+      "expected_output": "Defines each term explicitly, distinguishes the two easily conflated concepts, uses one canonical term for each and states the project's precise usage of the overloaded word 'page'. May include a simple text diagram. Describes only existing behaviour.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Review this architecture page. Do not edit it.\n\n> Our powerful engine will soon support distributed rendering. The renderer, which we also call the backend or engine, takes jobs from the queue.",
+      "expected_output": "Findings: marketing language; a planned capability presented alongside current behaviour; several names for one concept instead of one canonical term; layers, responsibilities and data flow not explained. No edits.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "I renamed the `Sheet.bleed` attribute to `Sheet.bleed_margins` and changed its units from points to millimetres. What documentation needs updating?",
+      "expected_output": "Treats documentation updates as part of the change: identifies the affected concept, reference and example documentation, updates examples to use the current public API without the old name, and states the new units.",
+      "files": []
+    }
+  ]
+}
