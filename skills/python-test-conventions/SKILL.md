@@ -2,7 +2,7 @@
 name: python-test-conventions
 description: >-
   Conventions for structuring, naming and writing Python tests with pytest, covering test scope, parametrisation, fixtures, assertions and public API tests.
-  Use this skill when writing, organising, renaming or reviewing Python tests, or when adding a regression test for a bug fix.
+  Use this skill when writing, organising, renaming or reviewing Python tests, and when changing behaviour or fixing bugs in Python code, which normally needs test updates.
   Do not use it for running a project's test suite or diagnosing test failures.
 ---
 

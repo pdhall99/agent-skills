@@ -32,6 +32,14 @@
     "should_trigger": true
   },
   {
+    "query": "Implement a public function in my library that computes the area of a rectangle from its width and height.",
+    "should_trigger": true
+  },
+  {
+    "query": "Add a `tolerance` parameter to the public `compare` function in this package.",
+    "should_trigger": true
+  },
+  {
     "query": "Add a Pydantic model for this API request body.",
     "should_trigger": false
   },
@@ -41,10 +49,6 @@
   },
   {
     "query": "Improve the error message for this file-not-found error.",
-    "should_trigger": false
-  },
-  {
-    "query": "Write docstrings for these validation helpers.",
     "should_trigger": false
   },
   {
@@ -61,6 +65,10 @@
   },
   {
     "query": "Set up form validation in this React app.",
+    "should_trigger": false
+  },
+  {
+    "query": "Write a one-off script that renames the files in a directory.",
     "should_trigger": false
   }
 ]

@@ -32,6 +32,14 @@
     "should_trigger": true
   },
   {
+    "query": "Fix the bug where parse_range drops the last element.",
+    "should_trigger": true
+  },
+  {
+    "query": "Change `round_price` to round half up instead of half to even.",
+    "should_trigger": true
+  },
+  {
     "query": "Run the test suite and tell me what fails.",
     "should_trigger": false
   },
@@ -56,11 +64,11 @@
     "should_trigger": false
   },
   {
-    "query": "Fix the flaky network call in this function.",
+    "query": "Write a commit message for these test changes.",
     "should_trigger": false
   },
   {
-    "query": "Write a commit message for these test changes.",
+    "query": "Format this Python module with Ruff.",
     "should_trigger": false
   }
 ]

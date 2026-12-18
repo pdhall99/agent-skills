@@ -32,15 +32,19 @@
     "should_trigger": true
   },
   {
+    "query": "Add a public `merge` method to the Span class.",
+    "should_trigger": true
+  },
+  {
+    "query": "Implement a public function that computes the area of a rectangle.",
+    "should_trigger": true
+  },
+  {
     "query": "Write the README for this package.",
     "should_trigger": false
   },
   {
     "query": "Write an architecture overview for the docs site.",
-    "should_trigger": false
-  },
-  {
-    "query": "Add type annotations to this module.",
     "should_trigger": false
   },
   {
@@ -61,6 +65,10 @@
   },
   {
     "query": "Improve this error message.",
+    "should_trigger": false
+  },
+  {
+    "query": "Rename the local variables in this private helper for clarity.",
     "should_trigger": false
   }
 ]

@@ -2,7 +2,7 @@
 name: python-validation-conventions
 description: >-
   Conventions for naming and implementing validation, parsing, coercion and normalisation helpers and domain types in PD Hall's Python libraries, covering verb choice, contracts, annotations, runtime policies, error messages and tiers.
-  Use this skill when writing, naming or reviewing functions that check, parse, coerce, normalise or convert values, or domain types whose constructors enforce invariants, in PD Hall's Python libraries.
+  Use this skill when writing, changing or reviewing public functions, classes or constructors in PD Hall's Python libraries, and when writing, naming or reviewing functions that check, parse, coerce, normalise or convert values, or domain types whose constructors enforce invariants, in those libraries.
   Do not use it for libraries that use a third-party validation library such as Pydantic or attrs validators.
 ---
 
