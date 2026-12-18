@@ -13,3 +13,11 @@ repos:
       - id: mixed-line-ending
       - id: trailing-whitespace
         args: [--markdown-linebreak-ext=md]
+  - repo: https://github.com/pre-commit/mirrors-mypy
+    rev: 43728187883193f21b390f1d150b9e4c032f167a  # frozen: v2.5.0
+    hooks:
+      - id: mypy
+        name: mypy (validation reference implementation)
+        files: ^skills/python-validation-conventions/references/example/
+        args: [--strict, --python-version=3.11]
+        additional_dependencies: [numpy]
