@@ -1,0 +1,23 @@
+{
+  "skill_name": "collaboration-conventions",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Write a commit message and a pull request description for a change that fixes the rotation of booklet pages and adds a regression test. I ran `hatch test` and it passed; I didn't build the docs.",
+      "expected_output": "An imperative commit subject without a conventional-commit prefix, such as 'Fix booklet rotation'. A short pull request description using only the useful sections (Summary, Behaviour, Checks), stating that `hatch test` was run and passed and that the docs build was not run, with one sentence per Markdown source line.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "My branch renames `PageRef` to `PageReference` across the codebase and also changes how page numbers are validated. How should I organise this?",
+      "expected_output": "Keeps the mechanical rename separate from the behavioural change, in separate commits or pull requests, so the rename is mechanically reviewable; keeps any behaviour change needed for the rename minimal and explained.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Review this pull request description. Do not edit it.\n\n> feat: stuff\n>\n> Updated things and cleaned up some files. All tests pass.",
+      "expected_output": "Findings: a vague subject with a conventional-commit prefix the project may not use; no summary of what changed and why; unrelated cleanup mixed in, better as a follow-up; a claim that all tests pass without stating which checks were run. No edits.",
+      "files": []
+    }
+  ]
+}
