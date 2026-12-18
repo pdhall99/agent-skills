@@ -1,0 +1,23 @@
+{
+  "skill_name": "python-code-conventions",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Write a Python function `scale_points(points, factor)` for a library. It should reject a non-positive factor. Show the code only.",
+      "expected_output": "A function that raises a built-in exception with a message in the form `factor: expected a positive number, got -1.0`, using the parameter name as the location and a representation of the actual value. Uses modern built-in generic annotations such as `list[tuple[float, float]]`. Does not use `assert` for input validation and does not configure logging handlers.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Review this Python module for convention problems. Do not edit it.\n\n```python\nimport os, logging\nfrom typing import List, Optional\nfrom .utils import helper\n\nlogging.basicConfig(level=logging.INFO)\n\nclass PathUtils:\n    @staticmethod\n    def join(a: str, b: str) -> str:\n        return os.path.join(a, b)\n\ndef load(names: List[str], limit: Optional[int] = None) -> dict:\n    assert limit is None or limit > 0\n    return {n: os.environ.get(n) for n in names}\n```",
+      "expected_output": "Prioritised findings: library code configures logging handlers; `assert` validates caller input; a class serves only as a namespace for a static helper; relative import; `typing.List` and `Optional` instead of `list[str]` and `int | None`; `os.path` instead of `pathlib.Path`; environment variables read inside library code rather than at a configuration boundary; loose `dict` return. No edits.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "I need callers of my library to be able to catch the case where a scheme name isn't registered, separately from other bad input. Which exception should `resolve_scheme` raise?",
+      "expected_output": "Recommends a public custom exception because callers need to distinguish the failure programmatically, treats it as part of the API contract with a name and inheritance chosen for handling at the right level (for example also subclassing a built-in such as `LookupError` or `ValueError`), and keeps built-in exceptions for ordinary validation errors.",
+      "files": []
+    }
+  ]
+}
