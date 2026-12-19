@@ -14,7 +14,7 @@ No third-party validation libraries are used.
 ## Requirements
 
 - Apply these conventions to PD Hall's Python libraries: repositories owned by `pdhall99`, or projects whose `.copier-answers.yml` gives a `_src_path` naming `python-project-template`.
-  For any other library, ask the user whether to apply them.
+  For any other library, do not apply them unless the user asks; follow the library's own conventions instead.
 - Follow more specific project-local guidance, such as a repository's `CONTRIBUTING.md`, architecture documentation, established terminology and explicit local conventions, where it differs from these conventions.
 - Apply every rule here as a requirement, without exceptions.
   There are no recommendations.

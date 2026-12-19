@@ -14,10 +14,9 @@ They follow [standard-readme](https://github.com/RichardLitt/standard-readme) wh
 ## Requirements
 
 - Apply these conventions to PD Hall's projects: repositories owned by `pdhall99`, or projects whose `.copier-answers.yml` gives a `_src_path` naming `python-project-template`.
-  For any other project, ask the user whether to apply them.
+  For any other project, do not apply them unless the user asks; follow the project's own conventions instead.
 - Follow more specific project-local guidance, such as a repository's `CONTRIBUTING.md`, architecture documentation, established terminology and explicit local conventions, where it differs from these conventions.
-- Treat **must**, **always**, **do not** and **never** as hard requirements, **prefer** and **avoid** as strong defaults that may be overridden when another choice is materially clearer or simpler, and **may** as explicitly optional.
-- Do not apply a convention mechanically when doing so would make the result less clear or conflict with a more specific project rule.
+- Treat imperatives and **must**, **always**, **do not** and **never** as requirements, **prefer** and **avoid** as strong defaults that may be overridden when another choice is materially clearer or simpler, **by default** as behaviour that applies in the absence of more specific guidance, and **may** as explicitly optional.
 
 ## Skeleton
 
@@ -32,8 +31,8 @@ Every project uses the same sections, in this order, so readers learn where to l
 7. Background (optional).
 8. Installation.
 9. Usage.
-10. Citation (if the project is scientific).
-11. Related tools.
+10. Documentation (if the project has a docs site).
+11. Citation (if the project is scientific).
 12. Compatibility and versioning.
 13. Acknowledgements.
 14. Contributing.
@@ -46,7 +45,7 @@ Installation, Compatibility and versioning, Acknowledgements, Contributing and L
 ### 1. One line says what it is
 
 The line under the title is one sentence, starting with a verb or a noun phrase: "Compute…", "Convert between…", "A lightweight … widget for…".
-It is word for word the GitHub "About" text and `description` in `pyproject.toml`.
+It is word for word the GitHub "About" text and `description` in `pyproject.toml`, followed by a full stop.
 
 ### 2. One paragraph says what it does and what sets it apart
 
@@ -69,7 +68,6 @@ Background answers "why does this exist?", not "who is it for?":
 - intellectual debts: the methods, papers or projects it builds on.
 
 One to three short paragraphs.
-Related tools is the list that goes with it.
 Omit Background when the short description already makes the motivation obvious.
 
 ### 5. Usage starts with one runnable path
@@ -108,7 +106,7 @@ Numbers that change with each release, such as accuracy bounds or timings, are g
 
 ## Checks before publishing
 
-- The one-line description matches GitHub and `pyproject.toml`.
+- The one-line description matches GitHub and `pyproject.toml`, apart from its closing full stop.
 - Every example runs as a doctest.
 - Every link and image is absolute and resolves.
 - The README reads well on PyPI as well as GitHub.

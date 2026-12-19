@@ -14,8 +14,7 @@ Consult that reference whenever a step below needs interpretation, and for class
 ## Requirements
 
 - Follow more specific project-local guidance, such as a repository's `CONTRIBUTING.md`, architecture documentation, established terminology and explicit local conventions, where it differs from these conventions.
-- Treat **must**, **always**, **do not** and **never** as hard requirements, **prefer** and **avoid** as strong defaults that may be overridden when another choice is materially clearer or simpler, and **may** as explicitly optional.
-- Do not apply a convention mechanically when doing so would make the result less clear or conflict with a more specific project rule.
+- Treat imperatives and **must**, **always**, **do not** and **never** as requirements, **prefer** and **avoid** as strong defaults that may be overridden when another choice is materially clearer or simpler, **by default** as behaviour that applies in the absence of more specific guidance, and **may** as explicitly optional.
 - Do not create a second local docstring style unless a project has a concrete reason to override these conventions.
 
 ## Instructions
