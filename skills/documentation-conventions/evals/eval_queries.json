@@ -1,0 +1,66 @@
+[
+  {
+    "query": "Write an architecture overview for this project's docs.",
+    "should_trigger": true
+  },
+  {
+    "query": "Draft a concepts page that defines the domain terms used in this library.",
+    "should_trigger": true
+  },
+  {
+    "query": "This how-to guide mixes reference material into the steps. Can you restructure it?",
+    "should_trigger": true
+  },
+  {
+    "query": "Does this code change need documentation updates?",
+    "should_trigger": true
+  },
+  {
+    "query": "Review our docs: they describe features that aren't implemented yet.",
+    "should_trigger": true
+  },
+  {
+    "query": "Add a text diagram showing the processing pipeline to the docs.",
+    "should_trigger": true
+  },
+  {
+    "query": "the examples in our docs use deprecated names, fix them",
+    "should_trigger": true
+  },
+  {
+    "query": "Write a task-oriented guide for exporting results.",
+    "should_trigger": true
+  },
+  {
+    "query": "Write the README for this package.",
+    "should_trigger": false
+  },
+  {
+    "query": "Add docstrings to these Python functions.",
+    "should_trigger": false
+  },
+  {
+    "query": "Fix the broken mkdocs build.",
+    "should_trigger": false
+  },
+  {
+    "query": "Write a blog post announcing the release.",
+    "should_trigger": false
+  },
+  {
+    "query": "Write the changelog entry for this release.",
+    "should_trigger": false
+  },
+  {
+    "query": "Translate this documentation page into French.",
+    "should_trigger": false
+  },
+  {
+    "query": "Explain what the Diátaxis framework is.",
+    "should_trigger": false
+  },
+  {
+    "query": "Write a commit message for these documentation changes.",
+    "should_trigger": false
+  }
+]

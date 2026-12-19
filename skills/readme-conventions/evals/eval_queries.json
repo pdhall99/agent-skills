@@ -1,0 +1,66 @@
+[
+  {
+    "query": "Write a README for this Python package.",
+    "should_trigger": true
+  },
+  {
+    "query": "Restructure my README to follow the usual section order.",
+    "should_trigger": true
+  },
+  {
+    "query": "Is this a good one-line description for the README and pyproject.toml?",
+    "should_trigger": true
+  },
+  {
+    "query": "Write a Quickstart section for the README.",
+    "should_trigger": true
+  },
+  {
+    "query": "Review the README before I publish to PyPI.",
+    "should_trigger": true
+  },
+  {
+    "query": "Should the README have a Background section?",
+    "should_trigger": true
+  },
+  {
+    "query": "my readme says 'we simply call the powerful encode function' - can you fix the voice",
+    "should_trigger": true
+  },
+  {
+    "query": "Add the badges to the top of the README.",
+    "should_trigger": true
+  },
+  {
+    "query": "Write the contributor guide.",
+    "should_trigger": false
+  },
+  {
+    "query": "Write an architecture overview for the docs site.",
+    "should_trigger": false
+  },
+  {
+    "query": "Add docstrings to this module.",
+    "should_trigger": false
+  },
+  {
+    "query": "Write release notes for version 2.0.",
+    "should_trigger": false
+  },
+  {
+    "query": "Render this README as HTML.",
+    "should_trigger": false
+  },
+  {
+    "query": "Write a README for my dotfiles repository.",
+    "should_trigger": false
+  },
+  {
+    "query": "Fix the broken link checker in CI.",
+    "should_trigger": false
+  },
+  {
+    "query": "Explain what PyPI is.",
+    "should_trigger": false
+  }
+]

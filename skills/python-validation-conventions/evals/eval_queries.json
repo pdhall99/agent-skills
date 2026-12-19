@@ -1,0 +1,74 @@
+[
+  {
+    "query": "What should I call a function that takes float | timedelta | str and returns a timedelta?",
+    "should_trigger": true
+  },
+  {
+    "query": "Write a helper that checks a value is a positive finite float and returns it.",
+    "should_trigger": true
+  },
+  {
+    "query": "Is validate_port the right name for a function that returns True if a string is a valid port?",
+    "should_trigger": true
+  },
+  {
+    "query": "Implement a DateRange type that rejects start after end.",
+    "should_trigger": true
+  },
+  {
+    "query": "Review the naming of the helpers in our _validation.py.",
+    "should_trigger": true
+  },
+  {
+    "query": "Should normalize_hostname be called parse_hostname? It takes a str and returns a str.",
+    "should_trigger": true
+  },
+  {
+    "query": "How should my library accept NumPy scalars for numeric parameters?",
+    "should_trigger": true
+  },
+  {
+    "query": "write is_valid_email for my library, there's already a parse_email",
+    "should_trigger": true
+  },
+  {
+    "query": "Implement a public function in my library that computes the area of a rectangle from its width and height.",
+    "should_trigger": true
+  },
+  {
+    "query": "Add a `tolerance` parameter to the public `compare` function in this package.",
+    "should_trigger": true
+  },
+  {
+    "query": "Add a Pydantic model for this API request body.",
+    "should_trigger": false
+  },
+  {
+    "query": "Write a regular expression to validate email addresses in JavaScript.",
+    "should_trigger": false
+  },
+  {
+    "query": "Improve the error message for this file-not-found error.",
+    "should_trigger": false
+  },
+  {
+    "query": "Write pytest tests for parse_date.",
+    "should_trigger": false
+  },
+  {
+    "query": "Validate this JSON file against its schema.",
+    "should_trigger": false
+  },
+  {
+    "query": "Explain how Python's isinstance works with abstract base classes.",
+    "should_trigger": false
+  },
+  {
+    "query": "Set up form validation in this React app.",
+    "should_trigger": false
+  },
+  {
+    "query": "Write a one-off script that renames the files in a directory.",
+    "should_trigger": false
+  }
+]

@@ -1,0 +1,74 @@
+[
+  {
+    "query": "Write pytest tests for the Span class.",
+    "should_trigger": true
+  },
+  {
+    "query": "Add a regression test for the off-by-one bug I just fixed in parse_range.",
+    "should_trigger": true
+  },
+  {
+    "query": "These five tests are nearly identical. Can you tidy them up?",
+    "should_trigger": true
+  },
+  {
+    "query": "What should I call this test? It checks that landscape sheets keep asymmetric bleed.",
+    "should_trigger": true
+  },
+  {
+    "query": "Reorganise the tests directory to match the package layout.",
+    "should_trigger": true
+  },
+  {
+    "query": "Should this setup go in a pytest fixture?",
+    "should_trigger": true
+  },
+  {
+    "query": "review my test file, the tests are called test_1, test_2 and have long docstrings",
+    "should_trigger": true
+  },
+  {
+    "query": "I replaced the old renderer. What should happen to the tests for the old one?",
+    "should_trigger": true
+  },
+  {
+    "query": "Fix the bug where parse_range drops the last element.",
+    "should_trigger": true
+  },
+  {
+    "query": "Change `round_price` to round half up instead of half to even.",
+    "should_trigger": true
+  },
+  {
+    "query": "Run the test suite and tell me what fails.",
+    "should_trigger": false
+  },
+  {
+    "query": "Why is pytest not discovering my tests?",
+    "should_trigger": false
+  },
+  {
+    "query": "Write docstrings for this test helper module's public functions.",
+    "should_trigger": false
+  },
+  {
+    "query": "Set up GitHub Actions to run pytest on three Python versions.",
+    "should_trigger": false
+  },
+  {
+    "query": "Write unit tests for this TypeScript component using Jest.",
+    "should_trigger": false
+  },
+  {
+    "query": "Explain the difference between unit and integration testing.",
+    "should_trigger": false
+  },
+  {
+    "query": "Write a commit message for these test changes.",
+    "should_trigger": false
+  },
+  {
+    "query": "Format this Python module with Ruff.",
+    "should_trigger": false
+  }
+]

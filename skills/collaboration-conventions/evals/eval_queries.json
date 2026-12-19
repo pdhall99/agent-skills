@@ -1,0 +1,66 @@
+[
+  {
+    "query": "Write a commit message for these changes.",
+    "should_trigger": true
+  },
+  {
+    "query": "Write the pull request description for this branch.",
+    "should_trigger": true
+  },
+  {
+    "query": "This PR also reformats three unrelated files. Should I split it?",
+    "should_trigger": true
+  },
+  {
+    "query": "Should I open an issue for the cleanup I noticed while working on this?",
+    "should_trigger": true
+  },
+  {
+    "query": "Review this pull request.",
+    "should_trigger": true
+  },
+  {
+    "query": "Is this change ready to merge? Tests and docs are updated.",
+    "should_trigger": true
+  },
+  {
+    "query": "i'm doing a big rename across the codebase, how should i structure the commits",
+    "should_trigger": true
+  },
+  {
+    "query": "I'm replacing the old parser with a new one. When can I delete the old one?",
+    "should_trigger": true
+  },
+  {
+    "query": "How do I undo my last Git commit?",
+    "should_trigger": false
+  },
+  {
+    "query": "Resolve the merge conflict in this file.",
+    "should_trigger": false
+  },
+  {
+    "query": "Set up branch protection rules on GitHub.",
+    "should_trigger": false
+  },
+  {
+    "query": "Write the changelog entry for this release.",
+    "should_trigger": false
+  },
+  {
+    "query": "Write pytest tests for the new parser.",
+    "should_trigger": false
+  },
+  {
+    "query": "Explain what a pull request is.",
+    "should_trigger": false
+  },
+  {
+    "query": "Run the pre-commit hooks.",
+    "should_trigger": false
+  },
+  {
+    "query": "Rebase my branch onto main.",
+    "should_trigger": false
+  }
+]

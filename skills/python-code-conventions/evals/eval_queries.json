@@ -1,0 +1,66 @@
+[
+  {
+    "query": "Write a Python function that loads settings from environment variables and returns a typed configuration object.",
+    "should_trigger": true
+  },
+  {
+    "query": "Refactor this module: the helper functions are wrapped in a class with only static methods.",
+    "should_trigger": true
+  },
+  {
+    "query": "What exception should I raise when a caller passes an unknown mode string to my library function?",
+    "should_trigger": true
+  },
+  {
+    "query": "Improve this error message: raise ValueError('bad value').",
+    "should_trigger": true
+  },
+  {
+    "query": "Add logging to this Python library module.",
+    "should_trigger": true
+  },
+  {
+    "query": "Should this small Python helper be a method on the dataclass or a module-level function?",
+    "should_trigger": true
+  },
+  {
+    "query": "review this python code for design issues, it uses os.path everywhere and typing.List",
+    "should_trigger": true
+  },
+  {
+    "query": "Wrap the core logic of this package in a command-line interface without putting business logic in the CLI handlers.",
+    "should_trigger": true
+  },
+  {
+    "query": "Write docstrings for the public functions in this module.",
+    "should_trigger": false
+  },
+  {
+    "query": "Add pytest tests for the parse_header function.",
+    "should_trigger": false
+  },
+  {
+    "query": "Should this function be called coerce_timeout or parse_timeout?",
+    "should_trigger": false
+  },
+  {
+    "query": "Write a commit message for these changes.",
+    "should_trigger": false
+  },
+  {
+    "query": "Explain how Python's garbage collector works.",
+    "should_trigger": false
+  },
+  {
+    "query": "Write a README for this package.",
+    "should_trigger": false
+  },
+  {
+    "query": "Convert this Python script to JavaScript.",
+    "should_trigger": false
+  },
+  {
+    "query": "Fix the failing CI job.",
+    "should_trigger": false
+  }
+]

@@ -1,0 +1,23 @@
+{
+  "skill_name": "python-docstring-conventions",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Add docstrings to this code. Return the code only.\n\n```python\n@dataclass(frozen=True, slots=True)\nclass Span:\n    start: int\n    end: int\n\n    @property\n    def length(self) -> int:\n        return self.end - self.start\n\n    @classmethod\n    def from_length(cls, start: int, length: int) -> \"Span\":\n        if length < 0:\n            raise ValueError(f\"length: expected a non-negative integer, got {length!r}\")\n        return cls(start, start + length)\n```",
+      "expected_output": "A noun-phrase class summary with `Attributes:` for `start` and `end` and no `Args:`; a noun-phrase property docstring rather than 'Return ...'; an imperative method summary with an exhaustive `Args:` section stating `Must be non-negative` for `length` and no `Raises:` entry for that precondition. No types repeated, no Sphinx roles and summaries within 80 characters.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Review these docstrings. Do not edit them.\n\n```python\nclass UnknownSchemeError(Exception):\n    \"\"\"Raised when a scheme cannot be found.\"\"\"\n\ndef resolve(name: str, strict: bool = True) -> Scheme:\n    \"\"\"Resolves a scheme.\n\n    Args:\n        strict (bool): If true, be strict. Defaults to True.\n    \"\"\"\n```",
+      "expected_output": "Findings: the exception docstring uses 'Raised when'; the function summary is not imperative; `Args:` is not exhaustive because `name` is missing; the type is repeated; `true` should be `True`; the visible default is restated; the resolution failure, which can occur despite satisfying documented preconditions, is missing from `Raises:`. No edits.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "This class takes raw_name in its constructor but exposes a normalised name attribute, plus email and active, which are stored as given. Write its class docstring.",
+      "expected_output": "A class docstring with complete `Args:` (raw_name, email, active) and complete `Attributes:` (name, email, active), repeating email and active because the constructor and state interfaces differ; no `__init__` docstring.",
+      "files": []
+    }
+  ]
+}

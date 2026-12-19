@@ -1,0 +1,23 @@
+{
+  "skill_name": "python-validation-conventions",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Name and implement a function for one of PD Hall's libraries that accepts a timeout as a float of seconds, a `datetime.timedelta` or an ISO-like string such as '5s', and returns a `timedelta`. Show the code only.",
+      "expected_output": "Named `coerce_timeout` (union input that can fail), with a keyword-only `name` defaulting to 'timeout'. Raises `TypeError` for types outside the union and `ValueError` for unacceptable values, with messages in the standard formats using `reprlib.repr`. Uses `FloatLike` for the numeric branch, rejects NaN and infinity with NaN-safe comparisons, does not accept `None`, and chains lower-level exceptions.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Review these helper names and signatures. Do not edit them.\n\n```python\ndef validate_positive(x: float) -> bool: ...\ndef check_port(text: str) -> int: ...\ndef to_int(value: str) -> int: ...\ndef require_range(start: int, end: int) -> None: ...\n```",
+      "expected_output": "Findings citing rule IDs: `validate_` returning bool should be `is_`; `check_` is forbidden; `to_int` can raise `ValueError` so it should be `parse_`; `require_` with two value arguments should be `validate_<aggregate>`; the helpers lack the keyword-only `name` parameter. No edits.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Write the free functions that should exist alongside a frozen `Port` domain type that can be parsed from a string.",
+      "expected_output": "Only `is_valid_port`, implemented by calling `Port.parse` and catching `ValueError`, and possibly a `coerce_port` for a public union boundary that delegates to the type's constructors; no free `validate_port`, `require_port`, `normalize_port` or `parse_port`.",
+      "files": []
+    }
+  ]
+}

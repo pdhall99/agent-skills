@@ -1,0 +1,23 @@
+{
+  "skill_name": "python-test-conventions",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Write pytest tests for this function. Show the tests only.\n\n```python\ndef clamp(value: float, low: float, high: float) -> float:\n    if low > high:\n        raise ValueError(f\"low: expected at most {high!r}, got {low!r}\")\n    return max(low, min(value, high))\n```",
+      "expected_output": "Tests named `test_<subject>_<behaviour>`, one main behaviour each, using `pytest.mark.parametrize` for the clamping cases that share one contract and a separate test for the invalid bounds. Direct assertions, exact where the contract is exact, and no docstrings or comments that merely restate the test.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Review these tests. Do not edit them.\n\n```python\ndef test_1():\n    \"\"\"Test the parser.\"\"\"\n    assert parse('a') == ['a']\n    assert parse('') == []\n    with pytest.raises(ValueError):\n        parse(None)\n\ndef test_2():\n    # call parse\n    assert parse('a,b') == ['a', 'b']\n```",
+      "expected_output": "Findings: vague names; the first test mixes independent behaviours that should be split; the docstring and comment narrate rather than explain why; the successful parsing cases could be parametrised. No edits.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Where should the tests for src/pkg/geometry/transform.py go, and where should a cross-module workflow test go?",
+      "expected_output": "Tests for the module go in the corresponding mirrored location, such as `tests/geometry/test_transform.py`; a workflow test that does not belong to one source module may live outside the mirrored structure.",
+      "files": []
+    }
+  ]
+}
