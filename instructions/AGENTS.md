@@ -10,11 +10,10 @@ When no project-local rule applies, use these conventions as defaults.
 
 The conventions use normative wording deliberately.
 
-- **Must**, **always**, **do not** and **never** describe hard requirements.
+- Imperatives, **must**, **always**, **do not** and **never** describe requirements.
 - **Prefer** and **avoid** describe strong defaults that may be overridden when another choice is materially clearer or simpler.
+- **By default** describes behaviour that applies in the absence of more specific guidance.
 - **May** describes explicitly optional behaviour.
-
-Do not apply a convention mechanically when doing so would make the result less clear or conflict with a more specific project rule.
 
 ## Writing
 

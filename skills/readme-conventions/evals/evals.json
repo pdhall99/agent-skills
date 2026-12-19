@@ -4,7 +4,7 @@
     {
       "id": 1,
       "prompt": "Write a README for `chartdiff`, a Python package that compares two Matplotlib figures and prints a text summary of their differences, with a Quickstart. It is not scientific and has no docs site.",
-      "expected_output": "Sections in the skeleton order, with a title, badges, a one-sentence description, a third-person short description, a table of contents, Installation, Usage starting with a Quickstart of imperative steps followed by `pycon` doctest examples, Related tools, Compatibility and versioning, Acknowledgements, Contributing and License. Absolute URLs, no 'we', 'simply' or 'powerful', and reference sections after Usage because there is no docs site.",
+      "expected_output": "Sections in the skeleton order, with a title, badges, a one-sentence description, a third-person short description, a table of contents, Installation, Usage starting with a Quickstart of imperative steps followed by `pycon` doctest examples, Compatibility and versioning, Acknowledgements, Contributing and License. Absolute URLs, no 'we', 'simply' or 'powerful', and reference sections after Usage because there is no docs site.",
       "files": []
     },
     {
@@ -16,7 +16,13 @@
     {
       "id": 3,
       "prompt": "What checks should I do before publishing this README?",
-      "expected_output": "The one-line description matches GitHub and `pyproject.toml`; every example runs as a doctest; every link and image is absolute and resolves; the README reads well on PyPI and GitHub; Usage fits on a couple of screens.",
+      "expected_output": "The one-line description matches GitHub and `pyproject.toml`, apart from its closing full stop; every example runs as a doctest; every link and image is absolute and resolves; the README reads well on PyPI and GitHub; Usage fits on a couple of screens.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Restructure the README of `acme/geotools`, a repository owned by the `acme` organisation and not generated from `python-project-template`. Its CONTRIBUTING.md asks for Overview, Install and API sections.",
+      "expected_output": "Overview, Install and API sections as the project's CONTRIBUTING.md asks, without PD Hall's skeleton, boilerplate sections or Acknowledgements text, and without asking whether to apply PD Hall's README conventions.",
       "files": []
     }
   ]

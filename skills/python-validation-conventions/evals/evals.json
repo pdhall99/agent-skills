@@ -18,6 +18,12 @@
       "prompt": "Write the free functions that should exist alongside a frozen `Port` domain type that can be parsed from a string.",
       "expected_output": "Only `is_valid_port`, implemented by calling `Port.parse` and catching `ValueError`, and possibly a `coerce_port` for a public union boundary that delegates to the type's constructors; no free `validate_port`, `require_port`, `normalize_port` or `parse_port`.",
       "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Add a function that parses a TCP port number from a string to `acme/netkit`, a library owned by the `acme` organisation and not generated from `python-project-template`. Its existing helpers are named `validate_*` and raise its own `NetkitError`.",
+      "expected_output": "A parsing function that follows the library's existing `validate_*` naming and `NetkitError` convention rather than PD Hall's verb choices and error rules, without asking whether to apply PD Hall's validation conventions.",
+      "files": []
     }
   ]
 }
