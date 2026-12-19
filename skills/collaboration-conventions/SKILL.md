@@ -16,7 +16,7 @@ description: >-
 
 ## Principles
 
-Repository changes should be easy to review, easy to reason about and explicit about what was or was not verified.
+Make repository changes easy to review, easy to reason about and explicit about what was or was not verified.
 Prefer small coherent changes over broad mixed-purpose cleanup.
 
 ## Branches
@@ -53,7 +53,7 @@ Avoid mixing unrelated behavioural changes, mechanical renames, formatting chang
 ## Pull requests
 
 Keep pull requests narrowly scoped.
-A good pull request should make the intended change and its non-goals obvious to a reviewer.
+Make the intended change and its non-goals obvious to a reviewer.
 
 Use a clear description.
 The following sections are useful defaults when they fit the change:
@@ -87,7 +87,7 @@ Use issues to capture meaningful follow-up work that should remain visible after
 Prefer a focused follow-up issue over expanding an otherwise coherent pull request with unrelated work.
 Do not create placeholder issues merely to reserve a number or simulate planning structure.
 
-Issue descriptions should state the problem or desired outcome clearly enough that the work can be understood without reconstructing the conversation that created it.
+State the problem or desired outcome in an issue description clearly enough that the work can be understood without reconstructing the conversation that created it.
 
 ## Reviews
 
@@ -101,7 +101,7 @@ Do not turn review polish into a speculative redesign without a demonstrated nee
 ## Mechanical changes
 
 Keep purely mechanical reorganisations, formatting changes and renames free of behavioural edits where practical.
-A mechanical change should be mechanically reviewable.
+Make a mechanical change mechanically reviewable.
 If a behaviour change becomes necessary to complete a mechanical change safely, keep it minimal and explain why it is needed.
 
 ## Refactors and cutovers

@@ -138,7 +138,7 @@ logger = logging.getLogger(__name__)
 ```
 
 Library code must never configure logging handlers.
-Library code should not take ownership of application-wide logging configuration.
+Do not take ownership of application-wide logging configuration in library code.
 Leave handler, formatter and output-destination configuration to the consuming application or executable entry point.
 
 Use logging levels according to the significance of the event.
@@ -149,7 +149,7 @@ Avoid unnecessarily noisy logging in tight loops or routine low-level operations
 
 Keep a command-line interface as a thin adapter over the Python API.
 The CLI layer may parse arguments, validate CLI-specific syntax, format user-facing output and translate failures into exit status.
-Core business logic should live in reusable Python functions and objects rather than in command handlers.
+Put core business logic in reusable Python functions and objects rather than in command handlers.
 Prefer testing domain behaviour through the Python API and adding focused CLI tests for argument handling and presentation behaviour.
 
 ## Tooling
@@ -161,7 +161,7 @@ Do not hand-format code in ways that fight the configured tooling.
 
 ### Principles
 
-Error messages should be concise, specific and useful to the person who can act on them.
+Write error messages that are concise, specific and useful to the person who can act on them.
 Prefer messages that identify the failing location, state the expected condition and show the actual value.
 
 ### Validation errors

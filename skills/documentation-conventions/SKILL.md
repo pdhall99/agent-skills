@@ -16,7 +16,7 @@ description: >-
 
 ## Principles
 
-Documentation should help readers form a correct mental model of the software.
+Write documentation that helps readers form a correct mental model of the software.
 Prefer precise terminology, explicit semantics and concrete examples over broad marketing language.
 Describe the system as it exists today.
 Do not imply that planned capabilities already exist.
@@ -50,7 +50,7 @@ Document current boundaries and known unmodelled areas without turning the archi
 
 ## Examples
 
-Examples should use the current public API directly.
+Use the current public API directly in examples.
 Avoid compatibility forms, obsolete names or internal construction paths unless the example is specifically about internals.
 Keep examples focused on the concept they are intended to demonstrate.
 Do not add unrelated configuration merely to make an example look realistic.

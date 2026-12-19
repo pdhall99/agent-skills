@@ -23,7 +23,7 @@ Every docstring starts with a concise summary on one physical source line.
 
 The summary:
 
-- should not exceed 80 characters of **summary text**, excluding indentation and the surrounding `"""`;
+- is at most 80 characters of **summary text**, excluding indentation and the surrounding `"""`;
 - must also respect the project's ordinary source-code line-length rules;
 - ends with a period, question mark or exclamation point;
 - is followed by a blank line before additional prose or sections.
@@ -174,7 +174,7 @@ For an ordinary local mention where a hyperlink adds little value, prefer a simp
 """Behave like `save` followed by close."""
 ```
 
-Cross-references should therefore be **intentional**, not automatic.
+Add cross-references **intentionally**, not automatically.
 
 Do not use Sphinx roles such as:
 
@@ -189,7 +189,7 @@ Use longer backtick delimiters only when the content itself contains a backtick.
 
 ## Modules
 
-Public modules should normally have a short module docstring describing their purpose.
+By default, give public modules a short module docstring describing their purpose.
 
 ```python
 """Public validation API."""
@@ -630,7 +630,7 @@ Prefer this over:
 """Return the area of the rectangle."""
 ```
 
-Public properties should have docstrings unless their meaning is completely self-evident and no useful documentation can be added.
+Give public properties docstrings unless their meaning is completely self-evident and no useful documentation can be added.
 
 ## Dataclasses
 
@@ -817,7 +817,7 @@ Do not duplicate the same docstring on individual `@overload` declarations.
 
 Document the public callable once, normally on its implementation.
 
-The docstring should explain meaningful differences between overload forms when those differences are not obvious from their signatures.
+Explain meaningful differences between overload forms in the docstring when they are not obvious from their signatures.
 
 ## Private helpers
 

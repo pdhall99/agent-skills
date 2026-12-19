@@ -16,7 +16,7 @@ description: >-
 
 ## Principles
 
-Tests should make intended behaviour easy to understand and regressions easy to diagnose.
+Write tests that make intended behaviour easy to understand and regressions easy to diagnose.
 Prefer tests that describe observable behaviour over tests coupled unnecessarily to implementation details.
 
 ## Test structure
@@ -69,7 +69,7 @@ Avoid vague names such as `test_sheet`, `test_case_1` or `test_works`.
 
 Avoid test docstrings and comments when the test name, setup and assertions already explain the behaviour.
 Use a comment only when the reason for an unusual fixture, input, assertion or sequence is not evident from the test itself.
-Comments should explain why rather than narrating the test steps.
+Use comments to explain why rather than to narrate the test steps.
 
 ## Fixtures and helpers
 
@@ -96,4 +96,4 @@ Keep mechanical test moves or renames separate from behavioural changes where pr
 
 ## Definition of done
 
-A code change should normally include relevant test updates before it is considered ready for review.
+By default, include relevant test updates in a code change before it is ready for review.

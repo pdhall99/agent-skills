@@ -24,8 +24,8 @@ Prefer the most specific established term when several related concepts could ot
 
 ## Markdown
 
-Markdown source should be easy to review and produce clean diffs.
-Source formatting should improve maintainability without changing the intended rendered document.
+Write Markdown source that is easy to review and produces clean diffs.
+Use source formatting that improves maintainability without changing the intended rendered document.
 
 ### One sentence per source line
 
@@ -106,7 +106,7 @@ It also makes it easier to move, rewrite or comment on individual sentences with
 
 ## Comments
 
-Comments should explain why.
+Use comments to explain why.
 Do not narrate code that already explains what it does.
 Use a comment for a non-obvious constraint, trade-off, external requirement or reason a simpler-looking alternative is incorrect.
 
@@ -126,7 +126,7 @@ page_ref = PageRef(document_ref=document_ref, page_number=page_number)
 
 ## TODOs
 
-TODOs should identify a concrete missing capability, known limitation or follow-up.
+Make each TODO identify a concrete missing capability, known limitation or follow-up.
 Avoid vague TODOs such as `TODO: clean this up` or `TODO: improve later`.
 Prefer enough context that a future contributor can understand what remains without reconstructing the original conversation.
 

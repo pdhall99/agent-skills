@@ -15,7 +15,7 @@ Repeat a convention in a skill only where the skill needs it to stand alone, wit
 
 Use examples when a rule could reasonably be interpreted in more than one way.
 Prefer examples that show both the desired form and a plausible form to avoid.
-Examples should illustrate the rule without introducing unrelated stylistic choices.
+Make examples illustrate the rule without introducing unrelated stylistic choices.
 
 Keep the conventions small enough to remain useful.
 Add a new rule when it captures a recurring preference or prevents repeated discussion.
