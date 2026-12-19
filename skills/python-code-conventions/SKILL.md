@@ -28,7 +28,7 @@ Export the concepts users are expected to rely on rather than every importable i
 Internal modules may remain importable without being treated as stable public API.
 Declare `__all__` where it adds clarity to the intended public surface, especially in package re-export modules.
 Do not add `__all__` mechanically where it would not clarify anything.
-Before `1.0`, prefer improving, renaming, or removing a public API directly rather than preserving compatibility without clear value.
+Before `1.0`, prefer improving, renaming or removing a public API directly rather than preserving compatibility without clear value.
 After `1.0`, deprecate a public API explicitly before removing it.
 Provide a useful migration path and allow a reasonable deprecation period rather than maintaining obsolete aliases indefinitely.
 
@@ -44,16 +44,16 @@ Do not retain compatibility aliases before a first public release unless they pr
 Use absolute imports for project code.
 Avoid relative imports between project modules.
 
-Prefer modern built-in generic forms such as `list[str]`, `dict[str, int]`, and `tuple[str, ...]`.
+Prefer modern built-in generic forms such as `list[str]`, `dict[str, int]` and `tuple[str, ...]`.
 Prefer union syntax such as `X | None` and `A | B` over `Optional[X]` and `Union[A, B]`.
-Do not use legacy aliases such as `typing.List`, `typing.Dict`, or `typing.Tuple` in modern Python code.
+Do not use legacy aliases such as `typing.List`, `typing.Dict` or `typing.Tuple` in modern Python code.
 
 Use type annotations for public interfaces and non-trivial internal boundaries.
 Prefer precise domain types over unstructured containers when the distinction matters to correctness or readability.
 Prefer `Protocol` when an interface matters but shared implementation or nominal inheritance does not.
-Use an abstract base class when nominal identity, shared implementation, or enforced inheritance is genuinely part of the design.
+Use an abstract base class when nominal identity, shared implementation or enforced inheritance is genuinely part of the design.
 Use enums when a value comes from a small meaningful closed set and strings or integers would obscure the domain.
-Prefer `StrEnum` when enum values need a stable string representation across serialisation, configuration, command-line, or other text-oriented boundaries.
+Prefer `StrEnum` when enum values need a stable string representation across serialisation, configuration, command-line or other text-oriented boundaries.
 Use an ordinary `Enum` when string interoperability is not part of the contract.
 
 ## Functions and methods
@@ -67,24 +67,24 @@ Prefer keyword arguments at call sites when parameter names add semantic meaning
 Positional arguments are reasonable when their meaning is conventional and immediately obvious.
 
 Prefer small functions with one clear purpose.
-Extract a helper when doing so clarifies a concept, removes meaningful duplication, or isolates a reusable decision.
+Extract a helper when doing so clarifies a concept, removes meaningful duplication or isolates a reusable decision.
 Do not extract a helper merely to make a short readable function appear smaller.
 
 ## Classes and data
 
-Prefer small value objects when a concept has meaningful identity, invariants, or behaviour.
+Prefer small value objects when a concept has meaningful identity, invariants or behaviour.
 Prefer composition and ordinary functions over inheritance when polymorphism is not genuinely required.
 Avoid inheritance used only to share a small amount of implementation.
 
 Prefer immutable values where practical.
-For Python value objects, prefer `@dataclass(frozen=True, slots=True)` unless mutability, inheritance, dynamic attributes, or another representation is materially more appropriate.
+For Python value objects, prefer `@dataclass(frozen=True, slots=True)` unless mutability, inheritance, dynamic attributes or another representation is materially more appropriate.
 
 Keep invariants close to the object that owns them.
 Validate at boundaries where invalid state can first enter the model.
 Avoid repeatedly revalidating an invariant that a trusted type already guarantees.
 
 Use `assert` for tests and internal invariants that represent programmer assumptions.
-Do not use `assert` to validate caller input, external data, configuration, or expected runtime failures.
+Do not use `assert` to validate caller input, external data, configuration or expected runtime failures.
 Use explicit validation and exceptions for conditions that must still be checked when Python assertions are disabled.
 
 ## Paths
@@ -97,7 +97,7 @@ Use string paths only where an external API specifically requires them.
 
 Prefer typed configuration objects over loose dictionaries once configuration is non-trivial.
 A dataclass is a good default when typed storage and straightforward validation are sufficient.
-Use a validation or schema library such as Pydantic when its additional validation, parsing, or schema capabilities are genuinely needed rather than merely for convenience.
+Use a validation or schema library such as Pydantic when its additional validation, parsing or schema capabilities are genuinely needed rather than merely for convenience.
 
 Read environment variables at the application or configuration boundary.
 Convert external string values into typed configuration once and pass that configuration into the rest of the system.
@@ -106,12 +106,12 @@ Avoid scattered `os.environ` or `os.getenv` access deep inside domain or library
 ## Separation of concerns
 
 Separate independent concerns when doing so produces clearer concepts and boundaries.
-Do not combine policy, geometry, persistence, rendering, or external-system details merely because one workflow currently uses them together.
+Do not combine policy, geometry, persistence, rendering or external-system details merely because one workflow currently uses them together.
 Keep backend-specific or framework-specific objects at clear boundaries when the core domain does not require them.
 
-Keep filesystem, network, database, and other external side effects behind narrow boundaries where practical.
+Keep filesystem, network, database and other external side effects behind narrow boundaries where practical.
 Prefer domain logic that accepts ordinary typed values and returns ordinary typed values without performing unrelated I/O.
-Use small adapters, functions, or protocols to isolate side effects when that materially improves testability or replaceability.
+Use small adapters, functions or protocols to isolate side effects when that materially improves testability or replaceability.
 Do not introduce an abstraction around a side effect merely for ceremony when a narrow function already provides a clear boundary.
 
 Accept small, readable duplication when the alternative is a premature or misleading abstraction.
@@ -121,12 +121,12 @@ Consolidate repeated code when the repeated code represents the same concept and
 
 Prefer the Python standard library when it provides a clear, maintainable solution.
 Prefer fewer dependencies, especially for small pieces of functionality.
-Do not avoid a well-maintained dependency when implementing the same capability locally would add substantial complexity, maintenance burden, or risk.
+Do not avoid a well-maintained dependency when implementing the same capability locally would add substantial complexity, maintenance burden or risk.
 Treat dependency decisions as engineering trade-offs rather than dependency count as an absolute goal.
 
 ## Logging
 
-Include useful logging throughout substantive code so important operations, decisions, recoveries, and failures are observable.
+Include useful logging throughout substantive code so important operations, decisions, recoveries and failures are observable.
 Do not add log messages merely to narrate obvious control flow.
 
 Create a module-level logger with:
@@ -139,7 +139,7 @@ logger = logging.getLogger(__name__)
 
 Library code must never configure logging handlers.
 Library code should not take ownership of application-wide logging configuration.
-Leave handler, formatter, and output-destination configuration to the consuming application or executable entry point.
+Leave handler, formatter and output-destination configuration to the consuming application or executable entry point.
 
 Use logging levels according to the significance of the event.
 Use debug logging for detailed diagnostic context, informational logging for meaningful lifecycle events, warning logging for unexpected but recoverable conditions, and error or exception logging for failures that need attention.
@@ -148,21 +148,21 @@ Avoid unnecessarily noisy logging in tight loops or routine low-level operations
 ## Command-line interfaces
 
 Keep a command-line interface as a thin adapter over the Python API.
-The CLI layer may parse arguments, validate CLI-specific syntax, format user-facing output, and translate failures into exit status.
+The CLI layer may parse arguments, validate CLI-specific syntax, format user-facing output and translate failures into exit status.
 Core business logic should live in reusable Python functions and objects rather than in command handlers.
 Prefer testing domain behaviour through the Python API and adding focused CLI tests for argument handling and presentation behaviour.
 
 ## Tooling
 
-Follow the repository formatter, linter, and type checker when configured.
+Follow the repository formatter, linter and type checker when configured.
 Do not hand-format code in ways that fight the configured tooling.
 
 ## Errors
 
 ### Principles
 
-Error messages should be concise, specific, and useful to the person who can act on them.
-Prefer messages that identify the failing location, state the expected condition, and show the actual value.
+Error messages should be concise, specific and useful to the person who can act on them.
+Prefer messages that identify the failing location, state the expected condition and show the actual value.
 
 ### Validation errors
 
@@ -230,7 +230,7 @@ mode: expected one of {'strict', 'repair'}, got 'loose'
 ### Actual values
 
 Use `repr()`-style formatting, usually via `!r`, when it makes the actual value unambiguous.
-This is especially useful for strings, `None`, enums, identifiers, and structured values.
+This is especially useful for strings, `None`, enums, identifiers and structured values.
 
 For type errors, reporting the actual type name may be clearer than printing a large value.
 For example:
@@ -241,7 +241,7 @@ config: expected a mapping, got list
 
 ### Relational errors
 
-Use the standard template when a relational failure still has a natural location, expectation, and actual value.
+Use the standard template when a relational failure still has a natural location, expectation and actual value.
 
 For example:
 
@@ -254,7 +254,7 @@ A direct sentence may be clearer when the failure concerns the relationship betw
 
 ### Operational errors
 
-Operational failures such as missing files, unavailable resources, or external-service errors do not need to use the validation template.
+Operational failures such as missing files, unavailable resources or external-service errors do not need to use the validation template.
 State what operation failed and include the context needed to act on the failure.
 
 ### Multiple validation failures
@@ -265,7 +265,7 @@ Keep each individual diagnostic concise and consistent.
 ### Exception classes
 
 Prefer standard built-in exception types for ordinary validation and programming errors.
-Use `ValueError`, `TypeError`, `KeyError`, and other built-ins when they describe the failure category adequately.
+Use `ValueError`, `TypeError`, `KeyError` and other built-ins when they describe the failure category adequately.
 
 Introduce a custom exception when callers need to distinguish a domain failure programmatically from other failures.
 A custom exception is especially useful when callers are expected to catch a stable domain category or when the exception carries meaningful structured state.

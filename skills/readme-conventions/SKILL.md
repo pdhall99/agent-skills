@@ -1,7 +1,7 @@
 ---
 name: readme-conventions
 description: >-
-  Conventions for the structure, content and voice of Python project READMEs published on GitHub and PyPI, including a fixed section skeleton and checks before publishing.
+  Conventions for the structure, content and voice of PD Hall's Python project READMEs published on GitHub and PyPI, including a fixed section skeleton and checks before publishing.
   Use this skill when writing, restructuring or reviewing a project README, its one-line description or its Quickstart.
   Do not use it for other project documentation or for READMEs of repositories that are not projects, such as collections of notes.
 ---
@@ -13,6 +13,8 @@ They follow [standard-readme](https://github.com/RichardLitt/standard-readme) wh
 
 ## Requirements
 
+- Apply these conventions to PD Hall's projects: repositories owned by `pdhall99`, or projects whose `.copier-answers.yml` gives a `_src_path` naming `python-project-template`.
+  For any other project, ask the user whether to apply them.
 - Follow more specific project-local guidance, such as a repository's `CONTRIBUTING.md`, architecture documentation, established terminology and explicit local conventions, where it differs from these conventions.
 - Treat **must**, **always**, **do not** and **never** as hard requirements, **prefer** and **avoid** as strong defaults that may be overridden when another choice is materially clearer or simpler, and **may** as explicitly optional.
 - Do not apply a convention mechanically when doing so would make the result less clear or conflict with a more specific project rule.

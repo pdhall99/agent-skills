@@ -16,7 +16,7 @@ description: >-
 
 ## Principles
 
-Repository changes should be easy to review, easy to reason about, and explicit about what was or was not verified.
+Repository changes should be easy to review, easy to reason about and explicit about what was or was not verified.
 Prefer small coherent changes over broad mixed-purpose cleanup.
 
 ## Branches
@@ -48,7 +48,7 @@ Do not force conventional-commit prefixes unless the project explicitly uses the
 A plain imperative subject is sufficient when it describes the change clearly.
 
 Keep commits coherent.
-Avoid mixing unrelated behavioural changes, mechanical renames, formatting changes, and cleanup when they can be separated naturally.
+Avoid mixing unrelated behavioural changes, mechanical renames, formatting changes and cleanup when they can be separated naturally.
 
 ## Pull requests
 
@@ -93,14 +93,14 @@ Issue descriptions should state the problem or desired outcome clearly enough th
 
 Review the behavioural contract and architecture as well as the local diff.
 Distinguish correctness problems from optional cleanup or personal taste.
-Prefer concrete suggestions tied to readability, maintainability, behaviour, or an established style rule.
+Prefer concrete suggestions tied to readability, maintainability, behaviour or an established style rule.
 
 When a documentation or naming exercise reveals a small architectural seam, prefer the smallest change that makes the model clearer.
 Do not turn review polish into a speculative redesign without a demonstrated need.
 
 ## Mechanical changes
 
-Keep purely mechanical reorganisations, formatting changes, and renames free of behavioural edits where practical.
+Keep purely mechanical reorganisations, formatting changes and renames free of behavioural edits where practical.
 A mechanical change should be mechanically reviewable.
 If a behaviour change becomes necessary to complete a mechanical change safely, keep it minimal and explain why it is needed.
 
