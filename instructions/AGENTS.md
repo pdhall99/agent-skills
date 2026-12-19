@@ -6,6 +6,7 @@ These conventions apply to all work.
 
 Project-local guidance takes precedence over these conventions.
 Follow a repository's `CONTRIBUTING.md`, architecture documentation, established terminology and explicit local conventions when they differ from these conventions.
+When editing an existing file, match its spelling and wrapping conventions, even where they differ from these conventions.
 When no project-local rule applies, use these conventions as defaults.
 
 The conventions use normative wording deliberately.
@@ -20,6 +21,8 @@ The conventions use normative wording deliberately.
 Prefer clear, direct language.
 Use terminology consistently.
 Prefer the most specific established term when several related concepts could otherwise be confused.
+Write prose in British English with -ise spellings, such as "organise" and "normalise".
+Do not change spelling in code, identifiers, quotations or proper names.
 
 ## Markdown
 
@@ -58,9 +61,11 @@ Use `-` for unordered lists.
 Use ordered lists when sequence or ranking is meaningful.
 Keep list items concise when possible.
 A complete prose sentence within a list item still follows the one-sentence-per-source-line rule.
+Indent each continuation line in a list item to align with the item's text.
 
 ### Headings
 
+Keep each heading on one source line.
 Use headings to describe meaningful document structure.
 Avoid unnecessary heading depth.
 Prefer descriptive headings over vague labels when the section has a specific purpose.
@@ -95,6 +100,7 @@ Prefer formatting-only changes to remain mechanically reviewable.
 ### Exceptions
 
 Do not apply one-sentence-per-line formatting to code blocks, tables where line layout is structural, generated content, text where line breaks are semantically significant or examples intended to demonstrate another source layout.
+Keep each table row on one source line.
 Do not force a style rule when doing so would make Markdown harder to read or maintain.
 
 ### Rationale
