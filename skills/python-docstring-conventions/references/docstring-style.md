@@ -2,7 +2,7 @@
 
 Use **Google-style docstrings** for Python APIs.
 
-This guide defines project-specific conventions on top of the generic Google Python docstring style.
+This guide defines PD Hall's conventions on top of the generic Google Python docstring style.
 Where this guide is silent, follow the Google style.
 
 These rules are intended to be followed consistently by both humans and coding agents.
@@ -10,12 +10,12 @@ These rules are intended to be followed consistently by both humans and coding a
 ## Core principles
 
 - Document the **public API**, not the implementation.
-- Document semantics, constraints, units, side effects, normalisation, coercion, and other non-obvious behaviour.
+- Document semantics, constraints, units, side effects, normalisation, coercion and other non-obvious behaviour.
 - Let signatures and type annotations carry information they already express clearly.
 - Do not duplicate information merely to fill a docstring section.
 - Omit sections that add no useful information.
-- Write docstrings in **Markdown**, while using Google-style section headings such as `Args:`, `Returns:`, `Yields:`, `Raises:`, and `Attributes:`.
-- Keep class docstrings useful on their own in `help(Class)`, IPython/Jupyter `Class?`, and generated mkdocstrings documentation.
+- Write docstrings in **Markdown**, while using Google-style section headings such as `Args:`, `Returns:`, `Yields:`, `Raises:` and `Attributes:`.
+- Keep class docstrings useful on their own in `help(Class)`, IPython/Jupyter `Class?` and generated mkdocstrings documentation.
 
 ## Summary lines
 
@@ -23,9 +23,9 @@ Every docstring starts with a concise summary on one physical source line.
 
 The summary:
 
-- should not exceed 80 characters of **summary text**, excluding indentation and the surrounding `"""`;
+- is at most 80 characters of **summary text**, excluding indentation and the surrounding `"""`;
 - must also respect the project's ordinary source-code line-length rules;
-- ends with a period, question mark, or exclamation point;
+- ends with a period, question mark or exclamation point;
 - is followed by a blank line before additional prose or sections.
 
 Use triple double quotes:
@@ -174,7 +174,7 @@ For an ordinary local mention where a hyperlink adds little value, prefer a simp
 """Behave like `save` followed by close."""
 ```
 
-Cross-references should therefore be **intentional**, not automatic.
+Add cross-references **intentionally**, not automatically.
 
 Do not use Sphinx roles such as:
 
@@ -189,7 +189,7 @@ Use longer backtick delimiters only when the content itself contains a backtick.
 
 ## Modules
 
-Public modules should normally have a short module docstring describing their purpose.
+By default, give public modules a short module docstring describing their purpose.
 
 ```python
 """Public validation API."""
@@ -274,7 +274,7 @@ Attributes:
 ```
 
 When the constructor input API and resulting public state differ meaningfully, document **both interfaces completely**.
-This includes differences caused by constructor-only inputs, different names, derived attributes, normalisation, preprocessing, aliases, coercion, or one input initialising several pieces of public state.
+This includes differences caused by constructor-only inputs, different names, derived attributes, normalisation, preprocessing, aliases, coercion or one input initialising several pieces of public state.
 
 For example:
 
@@ -630,7 +630,7 @@ Prefer this over:
 """Return the area of the rectangle."""
 ```
 
-Public properties should have docstrings unless their meaning is completely self-evident and no useful documentation can be added.
+Give public properties docstrings unless their meaning is completely self-evident and no useful documentation can be added.
 
 ## Dataclasses
 
@@ -709,7 +709,7 @@ If the input API and validated public state are effectively identical, omit `Arg
 
 Pydantic `Field(description=...)` is schema documentation.
 
-Use it when a description needs to appear in generated JSON Schema, OpenAPI, or another schema consumer.
+Use it when a description needs to appear in generated JSON Schema, OpenAPI or another schema consumer.
 
 ```python
 class User(BaseModel):
@@ -778,7 +778,7 @@ Do not add a docstring merely to repeat an inherited contract.
 
 If an override preserves the parent method's documented behaviour, inherited documentation is sufficient where tooling supports it.
 
-Add a docstring when the override materially changes, narrows, or extends the public contract:
+Add a docstring when the override materially changes, narrows or extends the public contract:
 
 ```python
 @override
@@ -817,11 +817,11 @@ Do not duplicate the same docstring on individual `@overload` declarations.
 
 Document the public callable once, normally on its implementation.
 
-The docstring should explain meaningful differences between overload forms when those differences are not obvious from their signatures.
+Explain meaningful differences between overload forms in the docstring when they are not obvious from their signatures.
 
 ## Private helpers
 
-Private functions, methods, classes, and attributes do not require docstrings merely for completeness.
+Private functions, methods, classes and attributes do not require docstrings merely for completeness.
 
 Add a private docstring when the object's contract or behaviour is non-obvious and the documentation genuinely helps maintainers.
 

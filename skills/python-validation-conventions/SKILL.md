@@ -13,6 +13,8 @@ No third-party validation libraries are used.
 
 ## Requirements
 
+- Apply these conventions to PD Hall's Python libraries: repositories owned by `pdhall99`, or projects whose `.copier-answers.yml` gives a `_src_path` naming `python-project-template`.
+  For any other library, ask the user whether to apply them.
 - Follow more specific project-local guidance, such as a repository's `CONTRIBUTING.md`, architecture documentation, established terminology and explicit local conventions, where it differs from these conventions.
 - Apply every rule here as a requirement, without exceptions.
   There are no recommendations.
@@ -85,7 +87,7 @@ The only single-value `validate_` helpers are runtime checks against `numbers.*`
 | a relationship (predicate) | relationship adjective | `is_ordered` |
 
 **V6.** Negated properties always use `non_`: `non_negative`, `non_empty`.
-Never `not_`, `nonneg`, or `nonempty`.
+Never `not_`, `nonneg` or `nonempty`.
 
 **V7.** `is_valid_<x>` asks whether a value would be accepted by `parse_<x>` / `coerce_<x>` / `X.parse`.
 `is_<x>` asks whether a value already *is* an `x` or has property `x`.
@@ -205,7 +207,7 @@ A value that merely happens to work at runtime is unsupported.
 **A2.** A return annotation states what the caller receives on success.
 
 **A3. Numbers.** Every library accepts NumPy integer and floating scalars.
-Numeric parameters at a boundary (public functions, tier-2 helpers, and `from_` classmethods) must be annotated with the scalar aliases `IntLike` and `FloatLike`, never with bare `int` or `float`.
+Numeric parameters at a boundary (public functions, tier-2 helpers and `from_` classmethods) must be annotated with the scalar aliases `IntLike` and `FloatLike`, never with bare `int` or `float`.
 Below the boundary everything is canonical: return annotations, stored values (including domain-type fields, D6), tier-1 property helpers such as `require_positive`, and implementation functions (T5) all use `int` or `float`.
 The aliases are defined once per library, exactly as in [`_typing.py`](references/example/_typing.py), and NumPy is imported only under `TYPE_CHECKING`, so they never add a runtime dependency.
 
@@ -230,7 +232,7 @@ Subclasses the function accepts or rejects are documented in the docstring.
 (`numpy.bool_` is not a subclass of `bool`, but it is not registered with the `numbers` ABCs either, so the A3 checks already exclude it.)
 `datetime` is rejected wherever `date` is expected.
 Conversions (`coerce_`) may accept these subclasses explicitly.
-When a new such pair is found, add it here.
+When a new such pair is found, report it to the user so that this list can be extended.
 
 **G3. Floats.** Tier-2 numeric `normalize_` and `coerce_` helpers reject NaN and ±inf via `require_finite`.
 A concept that admits infinity says so in its name or docstring, and still rejects NaN.

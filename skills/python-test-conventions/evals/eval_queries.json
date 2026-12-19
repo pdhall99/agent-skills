@@ -40,6 +40,10 @@
     "should_trigger": true
   },
   {
+    "query": "test_parse_range started failing after my change to parse_range. Fix the code.",
+    "should_trigger": true
+  },
+  {
     "query": "Run the test suite and tell me what fails.",
     "should_trigger": false
   },
@@ -69,6 +73,10 @@
   },
   {
     "query": "Format this Python module with Ruff.",
+    "should_trigger": false
+  },
+  {
+    "query": "The conftest fixture that starts the database container times out in CI. Fix it.",
     "should_trigger": false
   }
 ]

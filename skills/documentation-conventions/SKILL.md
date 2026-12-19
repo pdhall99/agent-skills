@@ -16,8 +16,8 @@ description: >-
 
 ## Principles
 
-Documentation should help readers form a correct mental model of the software.
-Prefer precise terminology, explicit semantics, and concrete examples over broad marketing language.
+Write documentation that helps readers form a correct mental model of the software.
+Prefer precise terminology, explicit semantics and concrete examples over broad marketing language.
 Describe the system as it exists today.
 Do not imply that planned capabilities already exist.
 
@@ -26,7 +26,7 @@ Do not imply that planned capabilities already exist.
 Keep different documentation purposes distinct when that improves clarity.
 
 Use concept documentation to define important domain terms and relationships.
-Use architecture documentation to explain layers, boundaries, ownership, and data flow.
+Use architecture documentation to explain layers, boundaries, ownership and data flow.
 Use task-oriented guides to explain how to accomplish a goal.
 Use API reference to document callable interfaces and public types.
 Use examples to demonstrate representative usage rather than to substitute for missing conceptual documentation.
@@ -39,7 +39,7 @@ Prefer one canonical term for one concept within a project.
 When a term is intentionally overloaded by the wider domain, state the project's more precise usage.
 
 Use diagrams when they make relationships easier to understand.
-Prefer simple text, ASCII, or Unicode diagrams when they communicate the structure clearly.
+Prefer simple text, ASCII or Unicode diagrams when they communicate the structure clearly.
 
 ## Architecture
 
@@ -50,8 +50,8 @@ Document current boundaries and known unmodelled areas without turning the archi
 
 ## Examples
 
-Examples should use the current public API directly.
-Avoid compatibility forms, obsolete names, or internal construction paths unless the example is specifically about internals.
+Use the current public API directly in examples.
+Avoid compatibility forms, obsolete names or internal construction paths unless the example is specifically about internals.
 Keep examples focused on the concept they are intended to demonstrate.
 Do not add unrelated configuration merely to make an example look realistic.
 
@@ -62,5 +62,5 @@ Do not maintain manual member inventories that documentation tooling can discove
 
 ## Documentation changes
 
-Update relevant documentation when a code change alters public semantics, terminology, behaviour, or architecture.
+Update relevant documentation when a code change alters public semantics, terminology, behaviour or architecture.
 Treat documentation changes as part of the implementation rather than as optional follow-up work when the change affects users or maintainers.
