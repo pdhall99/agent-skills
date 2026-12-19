@@ -6,12 +6,12 @@ Keep each skill self-contained so that its directory can be distributed independ
 
 ## Conventions
 
-The conventions skills and [general conventions](instructions/AGENTS.md) describe reusable conventions rather than project-specific architecture or vocabulary.
+The conventions skills and the [instructions](instructions/AGENTS.md) describe reusable conventions rather than project-specific architecture or vocabulary.
 A general preference for small value objects belongs here.
 A rule that one particular project uses a specific domain term belongs in that project's own documentation.
 
-Give each convention a single owner: a convention belongs to one skill or to the general conventions, not to several.
-Repeat a convention in a skill only where the skill needs it to stand alone, without the general conventions or another skill.
+Give each convention a single owner: a convention belongs to one skill or to the instructions, not to several.
+Repeat a convention in a skill only where the skill needs it to stand alone, without the instructions or another skill.
 
 Use examples when a rule could reasonably be interpreted in more than one way.
 Prefer examples that show both the desired form and a plausible form to avoid.
