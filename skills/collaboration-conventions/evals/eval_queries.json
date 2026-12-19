@@ -32,6 +32,10 @@
     "should_trigger": true
   },
   {
+    "query": "What should I call the branch for this bug fix?",
+    "should_trigger": true
+  },
+  {
     "query": "How do I undo my last Git commit?",
     "should_trigger": false
   },

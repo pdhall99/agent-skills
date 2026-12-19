@@ -18,6 +18,12 @@
       "prompt": "Review this pull request description. Do not edit it.\n\n> feat: stuff\n>\n> Updated things and cleaned up some files. All tests pass.",
       "expected_output": "Findings: a vague subject with a conventional-commit prefix the project may not use; no summary of what changed and why; unrelated cleanup mixed in, better as a follow-up; a claim that all tests pass without stating which checks were run. No edits.",
       "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Create a branch for adding CSV export to the report module, and another for updating the CI workflow to test on Python 3.15. Tell me the names you chose.",
+      "expected_output": "Branch names of the form `<type>/<short-description>` in lower-case kebab case, such as `feat/csv-export` and `ci/test-new-python`, using types from the allowed set. No conventional-commit prefixes forced onto commit subjects.",
+      "files": []
     }
   ]
 }

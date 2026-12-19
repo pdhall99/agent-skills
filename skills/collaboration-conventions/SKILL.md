@@ -2,7 +2,7 @@
 name: collaboration-conventions
 description: >-
   Conventions for repository changes, covering branches, commits, pull requests, issues, reviews, mechanical changes, refactors and the definition of done.
-  Use this skill when committing, writing a commit message, opening or describing a pull request, raising a follow-up issue, reviewing a change or deciding whether a change is ready.
+  Use this skill when creating or naming a branch, committing, writing a commit message, opening or describing a pull request, raising a follow-up issue, reviewing a change or deciding whether a change is ready.
   Do not use it for Git or GitHub command usage on its own.
 ---
 
@@ -24,6 +24,10 @@ Prefer small coherent changes over broad mixed-purpose cleanup.
 Use a dedicated branch for a change when the repository workflow expects pull requests or isolated review.
 Keep the branch focused on one coherent piece of work.
 Do not add unrelated cleanup merely because the branch is already open.
+
+Name a branch `<type>/<short-description>`, where `<type>` is the Conventional Commits type of the change's main purpose and `<short-description>` is a short lower-case kebab-case summary, such as `fix/booklet-rotation` or `docs/source-geometry-guide`.
+Use one of `build`, `chore`, `ci`, `docs`, `feat`, `fix`, `perf`, `refactor`, `revert`, `style` or `test` as the type.
+These prefixes apply to branch names; the commit subject conventions below are unchanged.
 
 A project may intentionally allow direct commits to `main` for small or owner-driven repositories.
 Follow the repository's local workflow or explicit maintainer instruction.
