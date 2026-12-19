@@ -21,3 +21,17 @@ repos:
         files: ^skills/python-validation-conventions/references/example/
         args: [--strict, --python-version=3.11]
         additional_dependencies: [numpy]
+      - id: mypy
+        name: mypy (repository scripts)
+        files: ^scripts/
+        args: [--strict, --python-version=3.11]
+        additional_dependencies: [types-PyYAML]
+  - repo: local
+    hooks:
+      - id: check-skills
+        name: check skill frontmatter and local links
+        entry: python scripts/check_skills.py
+        language: python
+        additional_dependencies: [pyyaml==6.0.3]
+        pass_filenames: false
+        always_run: true
