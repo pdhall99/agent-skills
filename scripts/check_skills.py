@@ -163,7 +163,7 @@ def check_skill(skill_dir: Path) -> list[str]:
         ):
             problems.append(
                 f"{skill_md}: 'metadata' must map string keys to string values"
-                " (quote values such as \"1.0\")"
+                ' (quote values such as "1.0")'
             )
 
     return problems + check_evals(skill_dir)
@@ -316,8 +316,10 @@ def prose_lines(text: str) -> Iterator[tuple[int, str]]:
                 fence = match.group(1)
                 continue
             yield number, CODE_SPAN_PATTERN.sub("", line)
-        elif match and match.group(1)[0] == fence[0] and len(match.group(1)) >= len(
-            fence
+        elif (
+            match
+            and match.group(1)[0] == fence[0]
+            and len(match.group(1)) >= len(fence)
         ):
             fence = None
 

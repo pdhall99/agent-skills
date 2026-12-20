@@ -18,6 +18,7 @@ T = TypeVar("T")
 
 # --- Tier 1 -----------------------------------------------------------------
 
+
 def require_instance(value: object, expected: type[T], *, name: str) -> T:
     if not isinstance(value, expected):
         raise TypeError(
@@ -40,28 +41,24 @@ def require_date(value: object, *, name: str) -> date:
 
 def validate_integral(value: object, *, name: str) -> None:
     if isinstance(value, bool) or not isinstance(value, Integral):
-        raise TypeError(
-            f"{name}: expected an integer, got {type(value).__name__}"
-        )
+        raise TypeError(f"{name}: expected an integer, got {type(value).__name__}")
 
 
 def validate_real(value: object, *, name: str) -> None:
     if isinstance(value, bool) or not isinstance(value, Real):
-        raise TypeError(
-            f"{name}: expected a real number, got {type(value).__name__}"
-        )
+        raise TypeError(f"{name}: expected a real number, got {type(value).__name__}")
 
 
 def normalize_int(value: IntLike, *, name: str) -> int:
-    validate_integral(value, name=name)      # type domain first (C1, G2, A3)
-    return operator.index(value)             # then convert to canonical int
+    validate_integral(value, name=name)  # type domain first (C1, G2, A3)
+    return operator.index(value)  # then convert to canonical int
 
 
 def normalize_float(value: FloatLike, *, name: str) -> float:
-    validate_real(value, name=name)          # type domain first (C1, G2, A3)
+    validate_real(value, name=name)  # type domain first (C1, G2, A3)
     try:
-        return float(value)                  # then convert to canonical float
-    except OverflowError as exc:             # G4
+        return float(value)  # then convert to canonical float
+    except OverflowError as exc:  # G4
         raise ValueError(
             f"{name}: expected a finite number, got {reprlib.repr(value)}"
         ) from exc
@@ -69,9 +66,7 @@ def normalize_float(value: FloatLike, *, name: str) -> float:
 
 def require_finite(value: float, *, name: str) -> float:
     if not isfinite(value):
-        raise ValueError(
-            f"{name}: expected a finite number, got {reprlib.repr(value)}"
-        )
+        raise ValueError(f"{name}: expected a finite number, got {reprlib.repr(value)}")
     return value
 
 
@@ -85,9 +80,10 @@ def require_positive(value: float, *, name: str) -> float:
 
 # --- Tier 2 -----------------------------------------------------------------
 
+
 def normalize_mass_ratio(value: FloatLike, *, name: str = "q") -> float:
-    q = normalize_float(value, name=name)    # type domain, then convert (C1)
-    require_finite(q, name=name)             # then value checks (C1, G3)
+    q = normalize_float(value, name=name)  # type domain, then convert (C1)
+    require_finite(q, name=name)  # then value checks (C1, G3)
     return require_positive(q, name=name)
 
 
@@ -95,26 +91,27 @@ def parse_date(text: str, *, name: str = "date") -> date:
     require_instance(text, str, name=name)
     try:
         return date.fromisoformat(text)
-    except ValueError as exc:                # E2
+    except ValueError as exc:  # E2
         raise ValueError(
             f"{name}: expected an ISO 8601 date, got {reprlib.repr(text)}"
         ) from exc
 
 
 def coerce_date(value: date | str, *, name: str = "date") -> date:
-    if isinstance(value, datetime):          # must precede the date branch
+    if isinstance(value, datetime):  # must precede the date branch
         return value.date()
     if isinstance(value, date):
         return value
     if isinstance(value, str):
         return parse_date(value, name=name)
-    raise TypeError(                         # C2
+    raise TypeError(  # C2
         f"{name}: expected a date, datetime or ISO 8601 string, "
         f"got {type(value).__name__}"
     )
 
 
 # --- Domain types -----------------------------------------------------------
+
 
 @dataclass(frozen=True, slots=True)
 class DateRange:
@@ -156,7 +153,7 @@ class Port:
         return cls(number)
 
 
-def is_valid_port(text: str) -> bool:        # D3, P2
+def is_valid_port(text: str) -> bool:  # D3, P2
     try:
         Port.parse(text)
     except ValueError:

@@ -13,6 +13,12 @@ repos:
       - id: mixed-line-ending
       - id: trailing-whitespace
         args: [--markdown-linebreak-ext=md]
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: 9026c9127e153371d7a78dfcb0c45ae2046a3d10  # frozen: v0.17.6
+    hooks:
+      - id: ruff-check
+        args: [--fix]
+      - id: ruff-format
   - repo: https://github.com/pre-commit/mirrors-mypy
     rev: 43728187883193f21b390f1d150b9e4c032f167a  # frozen: v2.5.0
     hooks:
@@ -23,7 +29,7 @@ repos:
         additional_dependencies: [numpy]
       - id: mypy
         name: mypy (repository scripts and tests)
-        files: ^(scripts|tests)/
+        files: ^scripts/
         args: [--strict, --python-version=3.11]
         additional_dependencies: [types-PyYAML]
   - repo: https://github.com/DavidAnson/markdownlint-cli2
@@ -41,8 +47,8 @@ repos:
         always_run: true
       - id: test-check-skills
         name: test the check script
-        entry: python -B -m unittest discover -s tests
+        entry: python -B -m unittest discover -s scripts/tests
         language: python
         additional_dependencies: [pyyaml==6.0.3]
-        files: ^(scripts|tests)/
+        files: ^scripts/
         pass_filenames: false
