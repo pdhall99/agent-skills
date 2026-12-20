@@ -48,6 +48,7 @@ pre-commit run --all-files
 
 The checks include [`scripts/check_skills.py`](scripts/check_skills.py), which checks each skill's frontmatter against the [Agent Skills specification](https://github.com/agentskills/agentskills/blob/main/docs/specification.mdx) checks each skill's description, heading, length and evaluation files, checks that this README lists every skill, checks local links and shell code blocks in Markdown files, and checks that `instructions/AGENTS.md` stays within 5,000 characters.
 Its tests in [`tests/`](tests/) run whenever the script or its tests change.
+Markdown files are also checked with [markdownlint](https://github.com/DavidAnson/markdownlint), configured in [`.markdownlint-cli2.yaml`](.markdownlint-cli2.yaml).
 
 Follow the [writing conventions](skills/agent-instruction-linting/references/writing-agent-instructions.md) when authoring agent instructions.
 
