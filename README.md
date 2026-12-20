@@ -19,11 +19,11 @@ Some skills assume his repositories or writing conventions; adapt them before re
 - [README conventions](skills/readme-conventions/SKILL.md): README structure, content and voice.
 - [Collaboration conventions](skills/collaboration-conventions/SKILL.md): branches, commits, pull requests, issues, reviews and the definition of done.
 
-## General conventions
+## Instructions
 
-[General conventions](instructions/AGENTS.md) apply to all work rather than to a particular kind of task, so they are not a skill.
-They cover precedence, writing, Markdown, comments, TODOs and reporting checks.
-Install the file where the agent loads instructions automatically, such as a user-level `AGENTS.md` or `CLAUDE.md`, or copy it into a project's `AGENTS.md`.
+The [instructions](instructions/AGENTS.md) apply to all work and conversations rather than to a particular kind of task, so they are not a skill.
+They cover precedence, writing, Markdown, comments, TODOs, reporting checks, feedback and rigour.
+They are short enough to paste unchanged into each tool's instruction settings; the [instructions page](instructions/README.md) lists where, and explains the rules with examples.
 
 ## Usage
 
@@ -46,7 +46,7 @@ Run all configured checks with:
 pre-commit run --all-files
 ```
 
-The checks include [`scripts/check_skills.py`](scripts/check_skills.py), which checks each skill's frontmatter against the [Agent Skills specification](https://github.com/agentskills/agentskills/blob/main/docs/specification.mdx) and checks local links in Markdown files.
+The checks include [`scripts/check_skills.py`](scripts/check_skills.py), which checks each skill's frontmatter against the [Agent Skills specification](https://github.com/agentskills/agentskills/blob/main/docs/specification.mdx) checks local links in Markdown files and checks that `instructions/AGENTS.md` stays within 5,000 characters.
 
 Follow the [writing conventions](skills/agent-instruction-linting/references/writing-agent-instructions.md) when authoring agent instructions.
 

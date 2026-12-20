@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Check skill frontmatter and local Markdown links.
+"""Check skill frontmatter, local Markdown links and the instructions' length.
 
 The frontmatter checks follow the Agent Skills specification
 (https://github.com/agentskills/agentskills/blob/main/docs/specification.mdx).
 The link checks cover every tracked Markdown file in the repository.
+The instructions must fit the smallest instruction setting they are pasted into.
 
 Exit with status 1 and print one line per problem if any check fails.
 """
@@ -24,6 +25,9 @@ import yaml
 MAX_NAME_LENGTH = 64
 MAX_DESCRIPTION_LENGTH = 1024
 MAX_COMPATIBILITY_LENGTH = 500
+INSTRUCTIONS = Path("instructions/AGENTS.md")
+# ChatGPT's custom instructions on paid plans, the smallest of the settings.
+MAX_INSTRUCTIONS_LENGTH = 5000
 ALLOWED_FIELDS = frozenset(
     {"name", "description", "license", "compatibility", "metadata", "allowed-tools"}
 )
@@ -267,6 +271,12 @@ def main() -> int:
                 for problem in check_skill(skill_dir)
             )
     problems.extend(check_links(root, tracked))
+    length = len((root / INSTRUCTIONS).read_text(encoding="utf-8"))
+    if length > MAX_INSTRUCTIONS_LENGTH:
+        problems.append(
+            f"{INSTRUCTIONS}: must be at most {MAX_INSTRUCTIONS_LENGTH} characters,"
+            f" got {length}"
+        )
 
     for problem in problems:
         print(problem)
