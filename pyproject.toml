@@ -1,0 +1,125 @@
+# Settings for developing this repository's own scripts. The repository isn't a
+# Python package: the skills are in skills/. Its Hatch environments are standalone
+# ("detached"), so they install tools, not the repository.
+[dependency-groups]
+test = [ "pytest==9.2", { include-group = "scripts" } ]
+check-types = [ "numpy", "pyrefly==1.5", "types-pyyaml", { include-group = "test" } ]
+scripts = [ "pyyaml==6.0.4" ]
+
+[tool.hatch]
+requires-hatch = ">=1.18"
+
+[tool.hatch.envs.default]
+detached = true
+python = "3.11"
+installer = "uv"
+dependencies = []
+dependency-groups = [ "scripts" ]
+
+# Run from anywhere in the clone.
+[tool.hatch.envs.default.scripts]
+check-skills = 'python "{root}/scripts/check_skills.py" {args}'
+
+[tool.hatch.envs.hatch-check-types]
+detached = true
+python = "3.11"
+dependencies = []
+config-path = "pyproject.toml"
+dependency-groups = [ "check-types" ]
+
+[tool.hatch.envs.hatch-test]
+detached = true
+dependencies = []
+default-args = [ "{root}/scripts/tests" ]
+dependency-groups = [ "test" ]
+
+[[tool.hatch.envs.hatch-test.matrix]]
+python = [ "3.11", "3.12", "3.13", "3.14", "3.15" ]
+
+[tool.hatch.envs.pre-commit]
+detached = true
+dependencies = [ "pre-commit==4.7.0" ]
+
+[tool.hatch.envs.pre-commit.scripts]
+ci = "pre-commit run --all-files"
+install = "pre-commit install"
+run = "pre-commit run --all {args}"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 88
+indent-width = 4
+src = [ "scripts", "skills/python-validation-conventions/references" ]
+extend-exclude = [
+    # Code examples in the conventions are written as the guidance intends, not as Ruff formats them.
+    "*.md",
+    # Eval fixtures are inputs for the skills under test, so leave them as they are.
+    "skills/*/evals/files/",
+]
+
+[tool.ruff.format]
+quote-style = "double"
+
+[tool.ruff.lint.flake8-tidy-imports]
+ban-relative-imports = "all"
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint]
+select = [
+    "D",
+    # The Google convention turns D401 off; summaries of functions and methods are imperative.
+    "D401",
+    "E",
+    "F",
+    "I",
+    "PTH",
+    "TID252",
+    "UP",
+    "W",
+]
+ignore = [
+    "D1",
+    # Below as recommended at https://docs.astral.sh/ruff/formatter/#conflicting-lint-rules
+    "D203",
+    "D205",
+    "D206",
+    "D300",
+    "E111",
+    "E114",
+    "E117",
+    "E203",
+    "E501",
+    "W191",
+]
+
+[tool.pyproject-fmt]
+column_width = 88
+indent = 4
+keep_full_version = false
+table_format = "long"
+sub_table_spacing = "\n"
+separate_root_table = "\n"
+expand_tables = []
+collapse_tables = []
+skip_wrap_for_keys = []
+
+[tool.pyrefly]
+python-version = "3.11"
+project-includes = [
+    "scripts",
+    "skills/python-validation-conventions/references/example",
+]
+search-path = [ "scripts", "skills/python-validation-conventions/references" ]
+disable-search-path-heuristics = true
+preset = "strict"
+
+[tool.pytest]
+addopts = [ "-ra", "-q" ]
+filterwarnings = [ "error" ]
+log_level = "INFO"
+minversion = "9.0"
+pythonpath = [ "scripts" ]
+strict = true
+testpaths = [ "scripts/tests" ]

@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  pull_request:
+    branches: ["main"]
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  UV_VERSION: "0.13.9"
+  HATCH_VERSION: "1.18.2"
+
+jobs:
+  checks:
+    name: Tests and checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          version: ${{ env.UV_VERSION }}
+          enable-cache: false
+
+      - name: Install hatch
+        run: uv tool install "hatch==$HATCH_VERSION"
+
+      - name: Run the check script's tests on every supported Python
+        run: hatch test --all
+
+      # The text checks, Ruff, markdownlint, actionlint, zizmor, the type check
+      # and the skill check, at the versions in .pre-commit-config.yaml and
+      # pyproject.toml.
+      - name: Run pre-commit hooks
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          hatch run pre-commit:ci
+          git diff --exit-code

@@ -302,7 +302,7 @@ When a public function needs another public function's behaviour, it calls the i
 
 ### Reference implementations
 
-The reference implementation in [`references/example/`](references/example/) shows representative tier-1 and tier-2 helpers and domain types, and passes `mypy --strict`.
+The reference implementation in [`references/example/`](references/example/) shows representative tier-1 and tier-2 helpers and domain types, and passes strict type checking with Pyrefly.
 Consult it when implementing helpers or domain types.
 The package name `example` is illustrative.
 
