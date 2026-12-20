@@ -1,9 +1,13 @@
 #!/usr/bin/env python3
-"""Check skill frontmatter, local Markdown links and the instructions' length.
+"""Check skills, evaluations, Markdown and the instructions' length.
 
 The frontmatter checks follow the Agent Skills specification
 (https://github.com/agentskills/agentskills/blob/main/docs/specification.mdx).
-The link checks cover every tracked Markdown file in the repository.
+Skill checks also cover the conventions in `agent-instruction-linting`: the
+description's form, the level-one heading, the specification's recommended
+length and the README's list of skills. Evaluation checks cover the structure
+of each skill's `evals/eval_queries.json` and `evals/evals.json`.
+The link and code block checks cover every tracked Markdown file in the repository.
 The instructions must fit the smallest instruction setting they are pasted into.
 
 Exit with status 1 and print one line per problem if any check fails.
@@ -11,6 +15,7 @@ Exit with status 1 and print one line per problem if any check fails.
 
 from __future__ import annotations
 
+import json
 import re
 import subprocess
 import sys
@@ -28,6 +33,11 @@ MAX_COMPATIBILITY_LENGTH = 500
 INSTRUCTIONS = Path("instructions/AGENTS.md")
 # ChatGPT's custom instructions on paid plans, the smallest of the settings.
 MAX_INSTRUCTIONS_LENGTH = 5000
+# The Agent Skills specification recommends keeping SKILL.md under 500 lines.
+MAX_SKILL_LINES = 500
+DESCRIPTION_TRIGGER = "Use this skill when"
+# Shell commands use `shell`, as the instructions require.
+OTHER_SHELL_LANGUAGES = frozenset({"bash", "console", "sh", "shell-session", "zsh"})
 ALLOWED_FIELDS = frozenset(
     {"name", "description", "license", "compatibility", "metadata", "allowed-tools"}
 )
@@ -114,6 +124,22 @@ def check_skill(skill_dir: Path) -> list[str]:
             f"{skill_md}: 'description' must be at most {MAX_DESCRIPTION_LENGTH}"
             f" characters, got {len(description)}"
         )
+    elif DESCRIPTION_TRIGGER not in description:
+        problems.append(f"{skill_md}: 'description' must say {DESCRIPTION_TRIGGER!r}")
+    if re.search(r"^description: >-[ \t]*$", match.group(1), re.MULTILINE) is None:
+        problems.append(
+            f"{skill_md}: 'description' must be a folded scalar with its trailing"
+            " newline stripped (>-)"
+        )
+
+    body = text[match.end() :].lstrip("\n")
+    if not body.startswith("# "):
+        problems.append(f"{skill_md}: must start with a level-one heading")
+    lines = len(text.splitlines())
+    if lines >= MAX_SKILL_LINES:
+        problems.append(
+            f"{skill_md}: must be under {MAX_SKILL_LINES} lines, got {lines}"
+        )
 
     if "compatibility" in frontmatter:
         compatibility = frontmatter["compatibility"]
@@ -140,6 +166,132 @@ def check_skill(skill_dir: Path) -> list[str]:
                 " (quote values such as \"1.0\")"
             )
 
+    return problems + check_evals(skill_dir)
+
+
+def _load_json(path: Path) -> tuple[Any, list[str]]:
+    if not path.is_file():
+        return None, [f"{path}: missing"]
+    try:
+        return json.loads(path.read_text(encoding="utf-8")), []
+    except json.JSONDecodeError as exc:
+        return None, [f"{path}: invalid JSON: {exc}"]
+
+
+def _non_empty_string(value: object) -> bool:
+    return isinstance(value, str) and bool(value.strip())
+
+
+def check_evals(skill_dir: Path) -> list[str]:
+    """Return the problems in one skill's evaluation files."""
+    problems: list[str] = []
+
+    path = skill_dir / "evals" / "eval_queries.json"
+    queries, load_problems = _load_json(path)
+    problems += load_problems
+    if queries is not None:
+        if not isinstance(queries, list) or not queries:
+            problems.append(f"{path}: must be a non-empty list of queries")
+        else:
+            seen: set[str] = set()
+            outcomes: set[bool] = set()
+            for index, item in enumerate(queries):
+                location = f"{path}: [{index}]"
+                if not isinstance(item, dict):
+                    problems.append(f"{location}: must be an object")
+                    continue
+                query = item.get("query")
+                if not _non_empty_string(query):
+                    problems.append(f"{location}: 'query' must be a non-empty string")
+                else:
+                    key = " ".join(str(query).lower().split())
+                    if key in seen:
+                        problems.append(f"{location}: duplicate query {query!r}")
+                    seen.add(key)
+                trigger = item.get("should_trigger")
+                if not isinstance(trigger, bool):
+                    problems.append(f"{location}: 'should_trigger' must be a boolean")
+                else:
+                    outcomes.add(trigger)
+            if outcomes != {True, False}:
+                problems.append(
+                    f"{path}: must include queries that should and should not trigger"
+                )
+
+    path = skill_dir / "evals" / "evals.json"
+    document, load_problems = _load_json(path)
+    problems += load_problems
+    if document is not None:
+        if not isinstance(document, dict):
+            return problems + [f"{path}: must be an object"]
+        if document.get("skill_name") != skill_dir.name:
+            problems.append(
+                f"{path}: 'skill_name' must be {skill_dir.name!r},"
+                f" got {document.get('skill_name')!r}"
+            )
+        cases = document.get("evals")
+        if not isinstance(cases, list) or not cases:
+            return problems + [f"{path}: 'evals' must be a non-empty list"]
+        ids: set[object] = set()
+        for index, case in enumerate(cases):
+            location = f"{path}: evals[{index}]"
+            if not isinstance(case, dict):
+                problems.append(f"{location}: must be an object")
+                continue
+            case_id = case.get("id")
+            if not isinstance(case_id, int) or isinstance(case_id, bool):
+                problems.append(f"{location}: 'id' must be an integer")
+            elif case_id in ids:
+                problems.append(f"{location}: duplicate id {case_id}")
+            ids.add(case_id)
+            for field in ("prompt", "expected_output"):
+                if not _non_empty_string(case.get(field)):
+                    problems.append(f"{location}: {field!r} must be a non-empty string")
+            files = case.get("files", [])
+            if not isinstance(files, list) or not all(
+                isinstance(file, str) for file in files
+            ):
+                problems.append(f"{location}: 'files' must be a list of paths")
+                continue
+            problems += [
+                f"{location}: file {file!r} does not exist"
+                for file in files
+                if not (skill_dir / file).is_file()
+            ]
+    return problems
+
+
+def check_readme(root: Path, skill_names: list[str]) -> list[str]:
+    """Return the skills that the repository README does not link to."""
+    readme = (root / "README.md").read_text(encoding="utf-8")
+    return [
+        f"README.md: must link to skills/{name}/SKILL.md"
+        for name in skill_names
+        if f"(skills/{name}/SKILL.md)" not in readme
+    ]
+
+
+def check_code_blocks(root: Path, tracked: set[str]) -> list[str]:
+    """Return shell code blocks in tracked Markdown that do not use `shell`."""
+    problems = []
+    for source in sorted(path for path in tracked if path.endswith(".md")):
+        fence: str | None = None
+        text = (root / source).read_text(encoding="utf-8")
+        for number, line in enumerate(text.splitlines(), start=1):
+            match = FENCE_PATTERN.match(line)
+            if match is None:
+                continue
+            marker = match.group(1)
+            if fence is None:
+                fence = marker
+                words = line[match.end() :].split()
+                if words and words[0].lower() in OTHER_SHELL_LANGUAGES:
+                    problems.append(
+                        f"{source}:{number}: use 'shell' rather than {words[0]!r}"
+                        " for shell commands"
+                    )
+            elif marker[0] == fence[0] and len(marker) >= len(fence):
+                fence = None
     return problems
 
 
@@ -264,13 +416,14 @@ def main() -> int:
     ) - {""}
 
     problems: list[str] = []
-    for skill_dir in sorted((root / "skills").iterdir()):
-        if skill_dir.is_dir():
-            problems.extend(
-                problem.replace(f"{root}/", "", 1)
-                for problem in check_skill(skill_dir)
-            )
+    skill_dirs = sorted(path for path in (root / "skills").iterdir() if path.is_dir())
+    for skill_dir in skill_dirs:
+        problems.extend(
+            problem.replace(f"{root}/", "", 1) for problem in check_skill(skill_dir)
+        )
+    problems.extend(check_readme(root, [path.name for path in skill_dirs]))
     problems.extend(check_links(root, tracked))
+    problems.extend(check_code_blocks(root, tracked))
     length = len((root / INSTRUCTIONS).read_text(encoding="utf-8"))
     if length > MAX_INSTRUCTIONS_LENGTH:
         problems.append(
