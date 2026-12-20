@@ -61,22 +61,45 @@ Use disposable environments or simulated operations for cases involving file cha
 Keep generated run artefacts in a `<skill>-workspace/` directory alongside a working copy of the skill outside this repository.
 Summarise evaluation results in the relevant pull request.
 
+### When to evaluate
+
+Match the effort to the change:
+
+- For every change, run the [checks](#development).
+- When a description changes, spot-check activation in Claude Code with two or three of the skill's activation queries and one that should not trigger it.
+- When a description is substantially reworded, or a skill seems to load too rarely, run the full activation evaluation.
+- When deciding whether a skill or a rule is worth keeping, compare output quality with and without the skill.
+
+If a skill often fails to load, consider moving its essential rules into the [instructions](instructions/AGENTS.md), which are always loaded, and keeping the skill for longer reference material.
+
+In the pull request summary, list the queries spot-checked and whether the skill loaded.
+For full evaluations, give the model, the number of runs per query, the trigger rates and the pass rates with and without the skill.
+
 ### Running evaluations with Claude Code
 
-Evaluations run with [Claude Code](https://code.claude.com/docs) and Anthropic's [skill-creator](https://github.com/anthropics/skills/tree/main/skills/skill-creator) skill, on macOS or Linux.
-Each run uses your Claude Code sign-in and counts towards your usage.
-
-Copy the skill to a working directory outside this repository, because both steps write files beside the skill and into the working directory's `.claude/` folder:
+Copy the skill to a working directory outside this repository, because the evaluations write files beside the skill and into the working directory's `.claude/` folder:
 
 ```shell
-mkdir -p ~/skill-evals/.claude
-cp -r skills/python-docstring-conventions ~/skill-evals/
+mkdir -p ~/skill-evals/.claude/skills
+cp -r skills/python-docstring-conventions ~/skill-evals/.claude/skills/
 cd ~/skill-evals
 ```
 
-To test activation, run skill-creator's trigger evaluation on the skill's queries, with `SKILL_CREATOR` set to the skill-creator directory:
+Each run uses your Claude Code sign-in and counts towards your usage.
+
+#### Spot check
+
+Start `claude` in the working directory, where the skill is installed as a project skill, and give it each query as a new conversation.
+The transcript shows whether Claude loaded the skill.
+
+#### Full activation evaluation
+
+The full evaluation uses Anthropic's [skill-creator](https://github.com/anthropics/skills/tree/main/skills/skill-creator) skill on macOS or Linux.
+Remove the skill from `.claude/skills/` first, because the evaluation offers it to Claude itself.
+With `SKILL_CREATOR` set to the skill-creator directory, run:
 
 ```shell
+mv .claude/skills/python-docstring-conventions .
 PYTHONPATH="$SKILL_CREATOR" python3 -m scripts.run_eval \
   --eval-set python-docstring-conventions/evals/eval_queries.json \
   --skill-path python-docstring-conventions \
@@ -86,10 +109,11 @@ PYTHONPATH="$SKILL_CREATOR" python3 -m scripts.run_eval \
 It runs each query through `claude -p` three times and records how often the skill is loaded.
 It offers the description to Claude as a project command, which approximates how an installed skill is offered.
 
-To test output quality, start Claude Code in the working directory, with skill-creator available, and ask:
+#### Output quality
+
+Move the skill out of `.claude/skills/`, as for the full activation evaluation, so that the runs without the skill really go without it.
+Then start `claude` in the working directory, with skill-creator available, and ask:
 
 ```text
 Use the skill-creator skill to run the evals in python-docstring-conventions/evals/evals.json with and without the skill, and grade each output against its expected_output.
 ```
-
-In the pull request summary, give the model, the number of runs per query, the trigger rates and the pass rates with and without the skill.
