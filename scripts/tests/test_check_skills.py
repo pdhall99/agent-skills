@@ -1,6 +1,9 @@
 """Tests for `scripts/check_skills.py`."""
 
 import json
+import os
+import subprocess
+import sys
 from pathlib import Path
 from typing import Any
 
@@ -260,3 +263,62 @@ def test_instructions_must_fit_the_settings_limit(tmp_path: Path) -> None:
     assert check_skills.check_instructions(tmp_path) == [
         f"instructions/AGENTS.md: must be at most {limit} characters, got {limit + 1}"
     ]
+
+
+# Command line
+
+
+def git_repository(root: Path) -> None:
+    """Make `root` a git repository that tracks the skill, a README and instructions."""
+    write(root / "README.md", "- [Demo](skills/demo-skill/SKILL.md)\n")
+    write(root / "instructions" / "AGENTS.md", "# Instructions\n")
+    subprocess.run(["git", "init", "--quiet"], cwd=root, check=True)
+    subprocess.run(["git", "add", "."], cwd=root, check=True)
+
+
+def run_script(
+    tmp_path: Path, *args: str, cwd: Path | None = None
+) -> subprocess.CompletedProcess[str]:
+    """Run the script in a separate process, as pre-commit and CI do.
+
+    Git doesn't look for a repository above `tmp_path`, so the script never finds
+    one that happens to contain pytest's temporary directories.
+    """
+    return subprocess.run(
+        [sys.executable, check_skills.__file__, *args],
+        capture_output=True,
+        cwd=cwd or tmp_path,
+        env={**os.environ, "GIT_CEILING_DIRECTORIES": str(tmp_path.parent)},
+        text=True,
+    )
+
+
+def test_clean_repository_passes_silently(tmp_path: Path, skill: Path) -> None:
+    git_repository(tmp_path)
+    result = run_script(tmp_path, cwd=skill)
+    assert (result.returncode, result.stdout, result.stderr) == (0, "", "")
+
+
+def test_problems_print_to_stdout_and_fail(tmp_path: Path, skill: Path) -> None:
+    git_repository(tmp_path)
+    write(tmp_path / "README.md", "[Missing](missing.md)\n")
+    result = run_script(tmp_path)
+    assert result.returncode == 1
+    assert result.stdout.splitlines() == [
+        "README.md: must link to skills/demo-skill/SKILL.md",
+        "README.md:1: link target 'missing.md' does not exist",
+    ]
+    assert result.stderr == ""
+
+
+def test_verbose_logs_to_stderr(tmp_path: Path, skill: Path) -> None:
+    git_repository(tmp_path)
+    result = run_script(tmp_path, "-v")
+    assert (result.returncode, result.stdout) == (0, "")
+    assert "INFO: Checked 1 skills and 5 tracked files" in result.stderr
+
+
+def test_outside_a_repository_is_an_input_error(tmp_path: Path) -> None:
+    result = run_script(tmp_path)
+    assert (result.returncode, result.stdout) == (2, "")
+    assert "cannot determine the git working-tree root" in result.stderr
