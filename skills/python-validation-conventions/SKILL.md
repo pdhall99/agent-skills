@@ -79,7 +79,7 @@ The only single-value `validate_` helpers are runtime checks against `numbers.*`
 **V5.** The noun names what is being checked or produced:
 
 | Kind | Form | Examples |
-|---|---|---|
+| --- | --- | --- |
 | a type | the type's name | `require_int`, `require_date`, `is_path` |
 | a property | adjective phrase | `require_positive`, `require_finite`, `require_non_empty` |
 | a concept | noun | `parse_date`, `normalize_mass_ratio`, `coerce_timeout` |
@@ -95,7 +95,7 @@ Never `not_`, `nonneg` or `nonempty`.
 ### Worked classifications
 
 | Function | Signature | Step | Why |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `is_valid_email` | `str -> bool` | 1 | would `parse_email` accept it? |
 | `ensure_directory` | `Path -> Path` | 2 | creates the directory |
 | `validate_date_range` | `date, date -> None` | 3a | relationship |
@@ -121,7 +121,7 @@ Never `not_`, `nonneg` or `nonempty`.
 ## 2. Contract of each verb
 
 | Verb | Returns | On failure | Additional rules |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `is_` `has_` `can_` | `bool` | `False` for in-domain input | P1, P2 |
 | `ensure_` | the established thing, or `None` | raises | only for side effects |
 | `validate_` | `None` | `TypeError` / `ValueError` | only steps 3a and 3b |
@@ -157,7 +157,7 @@ def is_path(value: object) -> TypeIs[Path]:
 ## 3. Forbidden names
 
 | Don't use | Use instead |
-|---|---|
+| --- | --- |
 | `check_`, `verify_`, `assert_` | `require_` or `validate_` |
 | `validate_*` returning `bool` | `is_*` / `is_valid_*` |
 | `require_*` that converts | `normalize_` / `to_` / `coerce_` |
@@ -309,7 +309,7 @@ The package name `example` is illustrative.
 ## Quick reference
 
 | Verb | Use when | Returns |
-|---|---|---|
+| --- | --- | --- |
 | `is_` / `has_` / `can_` | answering a question | `bool` |
 | `is_valid_` | "would the parser accept this?" | `bool` |
 | `ensure_` | establishing external state | the established thing |

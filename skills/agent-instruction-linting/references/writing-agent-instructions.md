@@ -3,7 +3,7 @@
 ## Mental model
 
 | Component | Loading | Purpose |
-|---|---|---|
+| --- | --- | --- |
 | AGENTS.md | Automatically within its scope, where supported | Persistent context, constraints and conventions. |
 | SKILL.md | Metadata at discovery; content on demand | Reusable knowledge, instructions and resources. |
 | User prompt | Per request | Requirements for a particular task. |
@@ -121,7 +121,7 @@ The following project names, paths and tool choices are illustrative.
 ### Wording
 
 | Avoid | Prefer |
-|---|---|
+| --- | --- |
 | You are an expert Python developer. | Omit. |
 | The agent should use uv. | Use uv. |
 | We like dataclasses. | Prefer dataclasses to dictionaries for internal records with a fixed schema. |

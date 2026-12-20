@@ -1,0 +1,14 @@
+# Markdown rules: https://github.com/DavidAnson/markdownlint/blob/main/doc/Rules.md
+config:
+  default: true
+  # One sentence per source line makes line length the wrong measure.
+  MD013: false
+  # Allow the same heading under different parents, such as "Principles" in two sections.
+  MD024:
+    siblings_only: true
+  # Use `-` for unordered lists.
+  MD004:
+    style: dash
+  # Use fenced code blocks.
+  MD046:
+    style: fenced
