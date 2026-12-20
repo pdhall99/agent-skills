@@ -8,7 +8,7 @@ import unittest
 from pathlib import Path
 from typing import Any
 
-SCRIPT = Path(__file__).resolve().parent.parent / "scripts" / "check_skills.py"
+SCRIPT = Path(__file__).resolve().parent.parent / "check_skills.py"
 _spec = importlib.util.spec_from_file_location("check_skills", SCRIPT)
 assert _spec is not None and _spec.loader is not None
 check_skills = importlib.util.module_from_spec(_spec)
