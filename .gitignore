@@ -1,0 +1,4 @@
+# Caches from checking this repository's scripts.
+__pycache__/
+.pytest_cache/
+.ruff_cache/

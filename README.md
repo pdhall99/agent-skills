@@ -33,23 +33,23 @@ The Python script creation skill requires authenticated access to the private `p
 
 ## Development
 
-Install and configure pre-commit:
+Development needs [uv](https://docs.astral.sh/uv/) and [Hatch](https://hatch.pypa.io/) 1.18 or later.
+[`pyproject.toml`](pyproject.toml) defines the Hatch environments and the tools' settings; the repository isn't a Python package.
+
+Run the checks and tests with Hatch, from anywhere in the clone:
 
 ```shell
-uv tool install pre-commit
-pre-commit install
-```
-
-Run all configured checks with:
-
-```shell
-pre-commit run --all-files
+hatch run pre-commit:install  # Run the hooks on each commit
+hatch run pre-commit:ci  # Run all the hooks on every file
+hatch test  # Run the check script's tests
+hatch test --all  # Run them on every supported Python, as CI does
 ```
 
 The checks include [`scripts/check_skills.py`](scripts/check_skills.py), which checks each skill's frontmatter against the [Agent Skills specification](https://github.com/agentskills/agentskills/blob/main/docs/specification.mdx), checks each skill's description, heading, length and evaluation files, checks that this README lists every skill, checks local links and shell code blocks in Markdown files, and checks that `instructions/AGENTS.md` stays within 5,000 characters.
-Its tests in [`scripts/tests/`](scripts/tests/) run whenever the script or its tests change.
+Its tests are in [`scripts/tests/`](scripts/tests/).
 Markdown files are also checked with [markdownlint](https://github.com/DavidAnson/markdownlint), configured in [`.markdownlint-cli2.yaml`](.markdownlint-cli2.yaml).
-Python files are linted and formatted with [Ruff](https://docs.astral.sh/ruff/), configured in [`ruff.toml`](ruff.toml).
+Python files are linted and formatted with [Ruff](https://docs.astral.sh/ruff/) and type-checked with [Pyrefly](https://pyrefly.org/).
+The `CI` workflow runs the tests on every supported Python and all the hooks.
 
 Follow the [writing conventions](skills/agent-instruction-linting/references/writing-agent-instructions.md) when authoring agent instructions.
 

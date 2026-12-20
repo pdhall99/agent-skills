@@ -23,6 +23,6 @@ Avoid documenting one-off decisions as general style rules.
 
 ## Checks
 
-After modifying files, run `pre-commit run --all-files`.
+After modifying files, run `hatch run pre-commit:ci`, and `hatch test` if the scripts or their tests changed.
 Fix failures introduced by the changes and report unrelated failures.
 Do not weaken or bypass checks to make them pass.
