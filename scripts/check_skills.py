@@ -295,6 +295,17 @@ def check_code_blocks(root: Path, tracked: set[str]) -> list[str]:
     return problems
 
 
+def check_instructions(root: Path) -> list[str]:
+    """Return a problem if the instructions are too long to paste into settings."""
+    length = len((root / INSTRUCTIONS).read_text(encoding="utf-8"))
+    if length > MAX_INSTRUCTIONS_LENGTH:
+        return [
+            f"{INSTRUCTIONS}: must be at most {MAX_INSTRUCTIONS_LENGTH} characters,"
+            f" got {length}"
+        ]
+    return []
+
+
 def prose_lines(text: str) -> Iterator[tuple[int, str]]:
     """Yield numbered lines outside fenced code blocks, without code spans."""
     fence: str | None = None
@@ -424,12 +435,7 @@ def main() -> int:
     problems.extend(check_readme(root, [path.name for path in skill_dirs]))
     problems.extend(check_links(root, tracked))
     problems.extend(check_code_blocks(root, tracked))
-    length = len((root / INSTRUCTIONS).read_text(encoding="utf-8"))
-    if length > MAX_INSTRUCTIONS_LENGTH:
-        problems.append(
-            f"{INSTRUCTIONS}: must be at most {MAX_INSTRUCTIONS_LENGTH} characters,"
-            f" got {length}"
-        )
+    problems.extend(check_instructions(root))
 
     for problem in problems:
         print(problem)
