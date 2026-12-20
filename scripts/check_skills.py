@@ -462,7 +462,7 @@ def run_cli(args: Args) -> None:
         ).stdout.strip()
     except subprocess.CalledProcessError as exc:
         raise InputError(
-            f"not inside a git repository: {exc.stderr.strip() or exc}"
+            f"cannot determine the git working-tree root: {exc.stderr.strip() or exc}"
         ) from exc
     root = Path(toplevel)
     logger.info("Checking %s", root)
