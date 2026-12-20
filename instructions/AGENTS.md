@@ -25,6 +25,8 @@ These rules apply to Markdown files and to Markdown given inside a code block, n
 - Keep list items concise when possible, and indent each continuation line to align with the item's text.
 - Use headings for meaningful structure, avoid unnecessary depth, and prefer descriptive headings to vague labels.
 - Use fenced code blocks for multi-line code, with a language when highlighting helps, `shell` for shell commands, without a `$` prompt, and `text` for content that is not source code.
+- Write maths in LaTeX, with `$...$` inline and `$$...$$` for display maths on lines of their own.
+  Use Unicode symbols or words instead in files that render without maths, such as a README on PyPI.
 - Prefer simple text diagrams that stay understandable in the source, when they communicate clearly, to more complex diagram formats.
 - Use descriptive link text, and avoid raw URLs where link text is more readable.
   Prefer repository-relative links within a repository, except in files published elsewhere, such as a README rendered on PyPI.

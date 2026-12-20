@@ -96,6 +96,7 @@ No "simply", "just", "easily" or "powerful".
 
 Parameter tables, edge cases, internals, conventions and design notes go in the docs, and the README links to them.
 Links use absolute URLs so they work on PyPI.
+Write maths with Unicode symbols or words rather than LaTeX, because PyPI does not render maths.
 
 A project without a docs site is the exception: its README is the documentation, so reference sections follow Usage.
 Even then, internals that a reader doesn't need in order to use the package (storage formats, locking, caching) go in a separate document.
