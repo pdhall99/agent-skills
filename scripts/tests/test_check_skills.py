@@ -1,6 +1,7 @@
 """Tests for `scripts/check_skills.py`."""
 
 import json
+import subprocess
 from pathlib import Path
 from typing import Any
 
@@ -260,3 +261,51 @@ def test_instructions_must_fit_the_settings_limit(tmp_path: Path) -> None:
     assert check_skills.check_instructions(tmp_path) == [
         f"instructions/AGENTS.md: must be at most {limit} characters, got {limit + 1}"
     ]
+
+
+# Command line
+
+
+def git_repository(root: Path) -> None:
+    """Make `root` a git repository that tracks the skill, a README and instructions."""
+    write(root / "README.md", "- [Demo](skills/demo-skill/SKILL.md)\n")
+    write(root / "instructions" / "AGENTS.md", "# Instructions\n")
+    subprocess.run(["git", "init", "--quiet"], cwd=root, check=True)
+    subprocess.run(["git", "add", "."], cwd=root, check=True)
+
+
+def test_main_reports_no_problems(
+    tmp_path: Path,
+    skill: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    git_repository(tmp_path)
+    monkeypatch.chdir(skill)
+    assert check_skills.main([]) == check_skills.ExitCode.OK
+    assert capsys.readouterr().out == ""
+
+
+def test_main_prints_each_problem_and_fails(
+    tmp_path: Path,
+    skill: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    git_repository(tmp_path)
+    write(tmp_path / "README.md", "[Missing](missing.md)\n")
+    monkeypatch.chdir(tmp_path)
+    assert check_skills.main([]) == check_skills.ExitCode.FAILURE
+    assert capsys.readouterr().out.splitlines() == [
+        "README.md: must link to skills/demo-skill/SKILL.md",
+        "README.md:1: link target 'missing.md' does not exist",
+    ]
+
+
+def test_main_outside_a_repository_is_an_input_error(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setenv("GIT_CEILING_DIRECTORIES", str(tmp_path.parent))
+    assert check_skills.main([]) == check_skills.ExitCode.INPUT_ERROR
+    assert "not inside a git repository" in capsys.readouterr().err

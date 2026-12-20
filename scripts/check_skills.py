@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Check skills, evaluations, Markdown and the instructions' length.
 
 The frontmatter checks follow the Agent Skills specification
@@ -10,22 +9,29 @@ of each skill's `evals/eval_queries.json` and `evals/evals.json`.
 The link and code block checks cover every tracked Markdown file in the repository.
 The instructions must fit the smallest instruction setting they are pasted into.
 
-Exit with status 1 and print one line per problem if any check fails.
+Print one line per problem, and exit with status 1 if any check fails.
 """
 
-from __future__ import annotations
-
+import argparse
 import json
+import logging
 import re
 import subprocess
 import sys
 import unicodedata
-from collections.abc import Iterator
+from collections.abc import Iterator, Sequence
+from dataclasses import dataclass
+from enum import IntEnum
 from pathlib import Path
-from typing import Any
+from types import TracebackType
+from typing import Any, NoReturn
 from urllib.parse import unquote
 
 import yaml
+
+__version__ = "0.1.0"
+
+logger = logging.getLogger(__name__)
 
 MAX_NAME_LENGTH = 64
 MAX_DESCRIPTION_LENGTH = 1024
@@ -408,16 +414,8 @@ def _normalise(parts: tuple[str, ...]) -> list[str]:
     return result or ["."]
 
 
-def main() -> int:
-    """Run all checks from the repository root and report the problems."""
-    root = Path(
-        subprocess.run(
-            ["git", "rev-parse", "--show-toplevel"],
-            capture_output=True,
-            check=True,
-            text=True,
-        ).stdout.strip()
-    )
+def run(root: Path) -> list[str]:
+    """Return the problems in the repository at `root`, one line each."""
     tracked = set(
         subprocess.run(
             ["git", "ls-files", "-z"],
@@ -438,11 +436,183 @@ def main() -> int:
     problems.extend(check_links(root, tracked))
     problems.extend(check_code_blocks(root, tracked))
     problems.extend(check_instructions(root))
+    logger.info("Checked %d skills and %d tracked files", len(skill_dirs), len(tracked))
+    return problems
 
+
+# --------------------------------------------------------------------------------------
+# CLI
+@dataclass(frozen=True, slots=True)
+class Args:
+    """The script's own arguments, named as in `add_arguments()`."""
+
+
+def add_arguments(parser: argparse.ArgumentParser) -> None:
+    """Add the script's own command-line arguments: it has none."""
+
+
+def run_cli(args: Args) -> None:
+    """Check the repository containing the current directory and print the problems."""
+    try:
+        toplevel = subprocess.run(
+            ["git", "rev-parse", "--show-toplevel"],
+            capture_output=True,
+            check=True,
+            text=True,
+        ).stdout.strip()
+    except subprocess.CalledProcessError as exc:
+        raise InputError(
+            f"not inside a git repository: {exc.stderr.strip() or exc}"
+        ) from exc
+    root = Path(toplevel)
+    logger.info("Checking %s", root)
+    problems = run(root)
     for problem in problems:
         print(problem)
-    return 1 if problems else 0
+    if problems:
+        sys.exit(ExitCode.FAILURE)
+
+
+# --------------------------------------------------------------------------------------
+# Boilerplate: usually no need to edit below here.
+class InputError(ValueError):
+    """Supplied input is invalid."""
+
+
+class ExitCode(IntEnum):
+    OK = 0
+    FAILURE = 1
+    INPUT_ERROR = 2  # Also argparse's status for invalid arguments
+    INTERRUPTED = 130  # Reserved for Ctrl-C; see exit_with()
+
+
+def build_parser() -> argparse.ArgumentParser:
+    """Construct the parser: the standard options, then the script's arguments."""
+    parser = argparse.ArgumentParser(
+        description=__doc__ or "",
+        epilog=(
+            "exit codes:\n"
+            "  0    success\n"
+            "  1    runtime failure\n"
+            "  2    invalid input\n"
+            "  130  interrupted by user (Ctrl-C)\n"
+        ),
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+    )
+    verbosity_group = parser.add_mutually_exclusive_group()
+    verbosity_group.add_argument(
+        "-v",
+        "--verbose",
+        action="count",
+        default=0,
+        help="increase verbosity (-v, -vv; -vvv includes libraries)",
+    )
+    verbosity_group.add_argument(
+        "-q",
+        "--quiet",
+        action="store_true",
+        help="only show error output",
+    )
+    parser.add_argument(
+        "--version",
+        action="version",
+        version=f"%(prog)s {__version__}",
+    )
+    add_arguments(parser)
+    return parser
+
+
+@dataclass(frozen=True, slots=True)
+class LoggingOptions:
+    verbose: int
+    quiet: bool
+
+
+def parse_args(argv: Sequence[str] | None = None) -> tuple[Args, LoggingOptions]:
+    """Parse the command line into the script's `Args` and the logging options."""
+    values = vars(build_parser().parse_args(argv))
+    logging_options = LoggingOptions(
+        verbose=values.pop("verbose"), quiet=values.pop("quiet")
+    )
+    # Every other argument goes to Args, so a mismatch with add_arguments() fails.
+    return Args(**values), logging_options
+
+
+def set_up_logging(*, verbosity: int, quiet: bool = False) -> None:
+    """Configure the logging level."""
+    if quiet:
+        level = logging.ERROR
+    else:
+        level = {
+            0: logging.WARNING,
+            1: logging.INFO,
+        }.get(verbosity, logging.DEBUG)
+
+    root_level = level if quiet or verbosity >= 3 else logging.WARNING
+    logging.basicConfig(
+        level=root_level,
+        format="%(levelname)s: %(message)s",
+        stream=sys.stderr,
+        force=True,
+    )
+    logger.setLevel(level)
+    logging.captureWarnings(capture=True)
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    """Run the CLI and return its exit status."""
+    try:
+        args, logging_options = parse_args(argv=argv)
+        set_up_logging(verbosity=logging_options.verbose, quiet=logging_options.quiet)
+        run_cli(args)
+        return ExitCode.OK
+    except SystemExit as exc:  # argparse's exits, or sys.exit() in run()
+        # Match Python: None is success, an int is the status, anything else is
+        # printed and fails.
+        if exc.code is None:
+            return ExitCode.OK
+        if isinstance(exc.code, int):
+            return exc.code
+        print(exc.code, file=sys.stderr)
+        return ExitCode.FAILURE
+    except KeyboardInterrupt:
+        logger.warning("Interrupted by user")
+        return ExitCode.INTERRUPTED
+    except InputError as exc:
+        logger.error("%s", exc)
+        return ExitCode.INPUT_ERROR
+    except OSError as exc:
+        logger.error("%s", exc, exc_info=logger.isEnabledFor(logging.DEBUG))
+        return ExitCode.FAILURE
+    except Exception:
+        logger.exception("Fatal error")
+        return ExitCode.FAILURE
+
+
+def _silence_interrupt(
+    exc_type: type[BaseException],
+    exc: BaseException,
+    tb: TracebackType | None,
+) -> None:
+    """Print uncaught exceptions as usual, except `KeyboardInterrupt`."""
+    if not issubclass(exc_type, KeyboardInterrupt):
+        sys.__excepthook__(exc_type, exc, tb)
+
+
+def exit_with(code: int) -> NoReturn:
+    """Exit the process with the status returned by `main()`.
+
+    For `ExitCode.INTERRUPTED`, exit the way Python does for an uncaught
+    `KeyboardInterrupt`: by SIGINT on POSIX and with `STATUS_CONTROL_C_EXIT` on
+    Windows. On POSIX, this lets a shell such as bash stop a loop that runs the
+    script, which a plain exit code of 130 does not. 130 is reserved for this, so
+    `sys.exit(130)` in `run()` is treated as an interruption too.
+    """
+    if code == ExitCode.INTERRUPTED:
+        sys.excepthook = _silence_interrupt
+        raise KeyboardInterrupt
+    sys.exit(code)
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    exit_with(main())
